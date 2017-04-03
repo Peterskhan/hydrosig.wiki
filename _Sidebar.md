@@ -1,3 +1,5 @@
+### Internals
+
 [Functors](http://github.com)
 
 [Slots](http://github.com)
