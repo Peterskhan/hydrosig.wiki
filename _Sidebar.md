@@ -1,9 +1,11 @@
 ### Internals
 
-[Functors](http://github.com)
+[Developer notes](https://github.com/Peterskhan/hydrosig/wiki)
 
-[Slots](http://github.com)
+[Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
 
-[Signals](http://github.com)
+[Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
 
-[Connections](http://github.com)
+[Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+
+[Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
