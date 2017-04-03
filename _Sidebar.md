@@ -1,11 +1,11 @@
-# Navigation
-
 - [Home](https://github.com/Peterskhan/hydrosig/wiki/Home)
-- [Building Hydrosig](https://github.com/Peterskhan/hydrosig/wiki/Building-Hydrosig)
 - [Getting Started](https://github.com/Peterskhan/hydrosig/wiki/Getting-started)
+- [Developer overview](https://github.com/Peterskhan/hydrosig/wiki/Developer-notes)
+    - [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
+    - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
+    - [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
+    - [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
+    - [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+    - [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
+    - [Wrappers](https://github.com/Peterskhan/hydrosig/wiki/Wrappers)
 
-# Developers
-- [Developer notes](https://github.com/Peterskhan/hydrosig/wiki/Developer-notes)
-## Internals
-- [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
-- [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
