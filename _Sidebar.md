@@ -6,6 +6,6 @@
 
 # Developers
 - [Developer notes](https://github.com/Peterskhan/hydrosig/wiki/Developer-notes)
-   ## Internals
+## Internals
     - [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
     - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
