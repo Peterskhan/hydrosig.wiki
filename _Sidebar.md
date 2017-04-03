@@ -1,6 +1,8 @@
 ### Internals
 
-[Developer notes](https://github.com/Peterskhan/hydrosig/wiki)
+[Developer notes](https://github.com/Peterskhan/hydrosig/wiki/Developer-notes)
+
+[Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
 
 [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
 
