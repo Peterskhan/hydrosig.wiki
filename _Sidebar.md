@@ -1,6 +1,6 @@
 - [Home](https://github.com/Peterskhan/hydrosig/wiki/Home)
 - [Getting Started](https://github.com/Peterskhan/hydrosig/wiki/Getting-started)
-- [Developer overview](https://github.com/Peterskhan/hydrosig/wiki/Developer-notes)
+- [Developer overview](https://github.com/Peterskhan/hydrosig/wiki/Developer-overview)
     - [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
     - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
     - [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
