@@ -138,6 +138,3 @@ block the slot, or activate it (activation is may be necessary if the slot opera
 Connections are also able to uniquely identify their slots, and can be provided as an argument to the signal's disconnect() method, allowing you to now disconnect anonymous callables.
 
 For further details, see: [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
-
-
-
