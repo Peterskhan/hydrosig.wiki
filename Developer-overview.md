@@ -115,8 +115,8 @@ For further details, see: [Trackable](https://github.com/Peterskhan/hydrosig/wik
 
 ### Connection objects
  
-In signal-slot systems, specific connections are mostly unnecessary to be maintained individually. If you connect
-to an object's method, or a global function, if you need to activate it without involving the signal, you can 
+In signal-slot systems, specific connections are mostly unnecessary to be maintained individually. When you connect
+to an object's method, or a global function, and you need to activate it without involving the signal, you can 
 simply call the desired function directly. If you need to disconnect the connection, you can call disconnect() on 
 the signal with the same parameters, you called connect() with. Mostly if you need the blocking mechanism, you want
 to block the whole signal from emission, not just a specific slot. Altough in certain situations, you may need to
