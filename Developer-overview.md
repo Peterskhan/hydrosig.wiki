@@ -10,15 +10,19 @@
 This overview is intended to describe how the Hydrosig library works behind the scenes.
 Each module of the library has a dedicated wiki-page, which explains how these individual
 parts are implemented. This page summarizes how these components work together, forming a 
-whole.
+working whole.
 
 For further details, see each component's wiki page:
-- adsf
-- asdf
-- asdf
+- [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
+- [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
+- [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
+- [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
+- [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+- [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
+- [Wrappers](https://github.com/Peterskhan/hydrosig/wiki/Wrappers)
 
 ## Establishing connections
-The main purpose of the Hydrosig library, is to provide a signal-slot mechanism to the user.
+The main purpose of the Hydrosig library, is to provide a signal-slot mechanism to the programmer.
 In Hydrosig, signals are objects (unlike for example in Qt, which uses functions as signals).
 These signal objects maintain established connections between different objects in your code.
 Let's break down the whole connection procedure.
@@ -62,7 +66,7 @@ signal will be in the state it was before the call (strong guarantee).
 
 ### Creating functors
 Functors are created by calling the appropriate make_fun() function. This function has several
-templated overloads, the implementation allways will choose the appropriate version, depending
+templated overloads, the implementation always will choose the appropriate version, depending
 on the provided arguments. Functors for callables of each different argument counts have abstract
 base classes defining the function call operator as pure virtual. It is then implemented in each
 of the derived classes for different types of callables of the same argument count. The created
@@ -85,8 +89,39 @@ etc.), altough in certain situations you have to manipulate them individually. F
 use [connection objects]() returned from the signal's connect() method.
 
 For further details, see: [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
- 
 
+### Internal callbacks
+In Hydrosig, the signal-slot mechanism is implemented by using callbacks. This form of inter-object 
+communication is fast (some overhead is necessary, because of the logical layers over the plain
+callback mechanism), but opens up some space for errors. In certain situations, the objects participating
+in a signal-slot connection can be destroyed at an unexpected time, with or without the programmer's notice.
+With one of the participating object's destroyed, the connection can not be maintained anymore. This problem
+could be solved, if the objects would be able to notify the other participants about their destruction. In
+Hydrosig, this kind of automatic notifications are supported. 
+
+If the signal object is destroyed, it will automatically delete all of it's slots. Deleted slots can optionally 
+notify objects connected to them. In order to be able to receive these notifications from slots, the connected 
+object must be derived from the base class [trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable). 
+Connections can be terminated the other way around. If your object needs to automatically terminate all signal-slot connection upon destruction, derive it from _trackable_, and the necessary callbacks will be automatically installed. 
+If an object derived from _trackable_ is destroyed, it will first notify the slot it is connected to. Then the slot 
+will delete it's internal functor, and ask the signal to delete it from the slot-list. Signals and slots are derived 
+from _trackable_ themselves.
+
+If you keep in mind to make use of the _trackable_ base class, you mostly don't have to take care of manual 
+disconnection. Otherwise, make sure to always disconnect established connections before either the signal or the
+connected object is destroyed.
+
+For further details, see: [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
+
+### Connection objects
+ 
+In signal-slot systems, specific connections are mostly unnecessary to be maintained individually. If you connect
+to an object's method, or a global function, if you need to activate it without involving the signal, you can 
+simply call the desired function directly. If you need to disconnect the connection, you can call disconnect() on 
+the signal with the same parameters, you called connect() with. Mostly if you need the blocking mechanism, you want
+to block the whole signal from emission, not just a specific slot. Altough in certain situations, you may need to
+operate on specific individual connections. For example, how do you disconnect a slot created from an anonymous
+function, like a lambda expression? What about a custom functor or an std::function? 
 
 
 
