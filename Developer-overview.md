@@ -2,7 +2,12 @@
 
 ## Table of content
 - [What is this wiki?](#what-is-this-wiki)
-- Establishing connections
+- [Establishing connections](#establishing-connections)
+    - [Calling connect()](#calling-connect)
+    - [Creating functors](#creating-functors)
+    - [Creating slots](#creating-slots)
+    - [Internal callbacks](#internal-callbacks)
+    - [Connection objects](#connection-objects)
 - asdf
 - ...
 
