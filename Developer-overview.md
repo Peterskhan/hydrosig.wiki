@@ -1,6 +1,4 @@
-# Developer overview
-
-## Table of content
+# Table of content
 - [What is this wiki?](#what-is-this-wiki)
 - [Establishing connections](#establishing-connections)
     - [Calling connect()](#calling-connect)
@@ -11,7 +9,7 @@
 - asdf
 - ...
 
-## What is this wiki?
+# What is this wiki?
 This overview is intended to describe how the Hydrosig library works behind the scenes.
 Each module of the library has a dedicated wiki-page, which explains how these individual
 parts are implemented. This page summarizes how these components work together, forming a 
@@ -26,7 +24,7 @@ For further details, see each component's wiki page:
 - [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
 - [Wrappers](https://github.com/Peterskhan/hydrosig/wiki/Wrappers)
 
-## Establishing connections
+# Establishing connections
 The main purpose of the Hydrosig library, is to provide a signal-slot mechanism to the programmer.
 In Hydrosig, signals are objects (unlike for example in Qt, which uses functions as signals).
 These signal objects maintain established connections between different objects in your code.
@@ -39,7 +37,7 @@ Let's break down the whole connection procedure.
 5. A **connection object** is returned, forming a handle to the slot 
 
 Now let's discuss each of these five steps one-by-one.
-### Calling connect()
+## Calling connect()
 When you call a signal's connect() method, you most provide the callable
 you wish to connect to the signal. It can be a normal function, a class 
 member function, a lambda expression, an std::function or any functor-like
@@ -63,15 +61,16 @@ If the functor can not be created (due to memory allocation problems, as functor
 on the heap) it will not cause immediate problems, the called make_fun() simply returns a nullptr. 
 If slot creation fails (same memory issues can occur) it will cause a connection_failure exception 
 to be thrown. The same exception is thrown, if the created slot can not be added to the internal
-slot-list, or if at connecting to trackable objects, the installation of [callbacks]() for automatic
-disconnection fails.
+slot-list, or if at connecting to trackable objects, the installation of [callbacks](#internal-callbacks) 
+for automatic disconnection fails.
 
 Calling connect() is exception safe, if at any point an exception is thrown, the
 signal will be in the state it was before the call (strong guarantee).
 
-### Creating functors
-Functors are created by calling the appropriate make_fun() function. This function has several
-templated overloads, the implementation always will choose the appropriate version, depending
+## Creating functors
+Functors are created by calling the appropriate 
+[make_fun()](https://github.com/Peterskhan/hydrosig/wiki/Make_funs) function. This function has 
+several templated overloads, the implementation always will choose the appropriate version, depending
 on the provided arguments. Functors for callables of each different argument counts have abstract
 base classes defining the function call operator as pure virtual. It is then implemented in each
 of the derived classes for different types of callables of the same argument count. The created
@@ -82,7 +81,7 @@ deleted, but deletion is automatically handled in the slots encapsulating them.
 
 For further details, see [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors).
 
-### Creating slots
+## Creating slots
 Slots are internal types used in Hydrosig, and are meant to provide a logical layer over the
 functors they encapsulate, and represent an established signal-slot connection. They internally
 store a functor object (trough a pointer to a polymorphic base class). Slots are responsible for
@@ -91,11 +90,11 @@ and the [blocking]() mechanism. Slots are also allocated on the heap,
 their lifetime managed by the signal which creates them. Normally slots are unaccessible for user
 code, due to their sensitive nature within the library (object lifetime management, installed callbacks,
 etc.), altough in certain situations you have to manipulate them individually. For this purpose, you can
-use [connection objects]() returned from the signal's connect() method.
+use [connection objects](#connection-objects) returned from the signal's connect() method.
 
 For further details, see: [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
 
-### Internal callbacks
+## Internal callbacks
 In Hydrosig, the signal-slot mechanism is implemented by using callbacks. This form of inter-object 
 communication is fast (some overhead is necessary, because of the logical layers over the plain
 callback mechanism), but opens up some space for errors. In certain situations, the objects participating
@@ -118,7 +117,7 @@ connected object is destroyed.
 
 For further details, see: [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
 
-### Connection objects
+## Connection objects
  
 In signal-slot systems, specific connections are mostly unnecessary to be maintained individually. When you connect
 to an object's method, or a global function, and you need to activate it without involving the signal, you can 
