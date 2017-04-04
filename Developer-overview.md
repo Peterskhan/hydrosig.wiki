@@ -1,7 +1,7 @@
 # Developer overview
 
 ## Table of content
-- [What is this wiki?](#What-is-this-wiki?)
+- [What is this wiki?](#what-is-this-wiki?)
 - Establishing connections
 - asdf
 - ...
