@@ -121,9 +121,19 @@ simply call the desired function directly. If you need to disconnect the connect
 the signal with the same parameters, you called connect() with. Mostly if you need the blocking mechanism, you want
 to block the whole signal from emission, not just a specific slot. Altough in certain situations, you may need to
 operate on specific individual connections. For example, how do you disconnect a slot created from an anonymous
-function, like a lambda expression? What about a custom functor or an std::function? 
+function, like a lambda expression? What about a custom functor or an std::function? What if for some reason you really
+want to block only a specific connection?
 
+When you call a signal's connect() method, if the connection is succesfully established (no exceptions are thrown),
+you can use the returned [connection object](https://github.com/Peterskhan/hydrosig/wiki/Connections). Connection
+objects are handles to the internal slot that is created within the signal. Using this wrapper class around slots
+is necessary, as slots are sensitive internal components within the library, and are dynamically allocated. If someone
+could accidentally delete them, or modify them it could cause the whole application the crash or malfunction. The
+connection object allows you to access the represented slot's whole public interface. You can use them to manually
+block the slot, or activate it (activation is may be necessary if the slot operates on a lambda-expression).
+Connections are also able to uniquely identify their slots, and can be provided as an argument to the signal's disconnect() method, allowing you to now disconnect anonymous callables.
 
+For further details, see: [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
 
 
 
