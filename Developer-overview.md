@@ -50,7 +50,7 @@ member function, a lambda expression, an std::function or any functor-like
 object. If you connect to a class member function, you also have to provide
 an object that will execute it.
 
-First, lets make some callables:
+First, let's make some callables:
 ```c++
 int meaningOfLife() { 
     return 42; 
@@ -299,6 +299,8 @@ simply call the desired function directly. If you need to disconnect the connect
 the signal with the same parameters, you called connect() with. If you need the blocking mechanism, you mostly want
 to block the whole signal, not just a specific slot. Altough in certain situations, you may need to operate on specific individual connections. For example, how do you disconnect a slot created from an anonymous function, like a lambda expression? What about a custom functor or an std::function? What if for some reason you really want to block only a specific connection?
 
+Let me show you an example:
+
 ```c++
 hydrosig::signal<void()> mySignal;
 mySignal.connect([](){ /* Code that unlimits your credit-card... */ }; );
@@ -319,6 +321,8 @@ could accidentally delete them, or modify them it could cause the whole applicat
 connection object allows you to access the represented slot's whole public interface. You can use them to manually
 block the slot, or activate it (activation may be necessary if the slot operates on a lambda-expression).
 Connections are also able to uniquely identify their slots, and can be provided as an argument to the signal's disconnect() method, allowing you to now disconnect anonymous callables.
+
+This snippet illustrates, how connection objects can be used:
 
 ```c++
 hydrosig::signal<void()> mySignal;
