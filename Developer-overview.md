@@ -489,7 +489,83 @@ For further details, see: [Signals](https://github.com/Peterskhan/hydrosig/wiki/
 
 # Blocking mechanims
 
+Sometimes you need to disable established signal-slot connections only temporarily. It may be necessary for various
+reasons, like when you have to issue a time consuming modification on an object, and getting interrupted by an
+unexpected signal emission would find your object in an unconsistent state. You may also need to make sure that your
+objects ignore signal emissions for other reasons, but you dont want to terminate the connection totally. Hydrosig
+provides a blocking mechanism, which allows you to cut off connected slots from signals, or turn off signals completely,
+for some time. You can either block a signal totally, or just some of the slots connected to it.
+
 ## Blocking signals
+
+Signals have two methods inherited from _signal_base_ which control the blocking state. To block a signal, you can call
+block(), to unblock it you can call unblock() respectively. By the way block() expects a boolean argument which is 
+defaulted to true, and set this value as the blocking state of the signal. The unblock() method will simply set the
+blocking state to false. If you block a signal, any subsequent calls to emit(), emit_reverse() or the function call
+operator (for collected signals, collected emissions too) will be ignored. The emission functions check the blocking
+state before performing any other operations, and return immediately if the signal object is blocked. As collected
+signals (due to the emission method's signature) must return the list of the results from slot activations, they 
+logically ignore the calls by returning an empty list.
+
+Our test function:
+
+```c++
+bool pleaseDontBlockMySignals() {
+    std::cout << "Yeah, I'm free!" << std::endl;
+    return true;
+}
+```
+
+A simple example will do the trick:
+
+```c++
+// Creating our signals
+hydrosig::signal<bool()> mySignal;
+
+// Connecting the test function some times
+mySignal.connect(pleaseDontBlockMySignals);
+mySignal.connect(pleaseDontBlockMySignals);
+mySignal.connect(pleaseDontBlockMySignals);
+
+// Emitting the signal without blocking
+mySignal.emit();
+
+// Output should be: Yeah, I'm free!
+//                   Yeah, I'm free!
+//                   Yeah, I'm free!
+```
+
+Now block the signal completely:
+
+```c++
+// Blocking the signal
+mySignal.block();
+
+// Trying to emit the blocked signal
+mySignal.emit()
+
+// There should be no outputs this time
+```
+
+Collected signals are also logically blocked:
+
+```c++
+hydrosig::signal<bool()>::collected mySignal;
+
+mySignal.connect(pleaseDontBlockMySignals);
+mySignal.connect(pleaseDontBlockMySignals);
+mySignal.connect(pleaseDontBlockMySignals);
+
+auto results = mySignal.emit_collected();
+
+for(auto it = results.begin(); it != results.end(); it++) {
+    std::cout << *it << std::endl;
+}
+
+// There should be no output, as the list is empty
+```
+
+For further information, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
 
 ## Blocking slots
 
