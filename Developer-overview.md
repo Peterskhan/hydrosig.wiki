@@ -50,6 +50,37 @@ member function, a lambda expression, an std::function or any functor-like
 object. If you connect to a class member function, you also have to provide
 an object that will execute it.
 
+```c++
+int meaningOfLife() { 
+    return 42; 
+}
+
+class Human {
+public:
+    int howOldAreYou() const { 
+        return 42; 
+    }
+    int operator()() {
+        // ... Code to invent the Internet ...
+        return 42;
+    }
+};
+
+...
+
+Human developer;
+hydrosig::signal<int()> mySignal;
+
+// Connecting normal function
+mySignal.connect(meaningOfLife);
+// Connecting member method
+mySignal.connect(&developer, Human::howOldAreYou);
+// Connecting lambda
+mySignal.connect([](){ return 42; } );
+// Connecting custom functor
+mySignal.connect(developer);
+```
+
 The signal will then attempt to create a functor to encapsulate the callable
 provided by the connect() method's parameters. A call to the appropriate make_fun()
 will be executed, and the returned functor then will be wrapped by a freshly allocated
@@ -84,6 +115,41 @@ functors (due to the polymorphic behaviour) are allocated on the heap. If the al
 fails, the called make_fun() returns a nullptr. Functors are activated via the function call
 operator, declared in the appropriate _functor_base_ class. Created functors must be manually
 deleted, but deletion is automatically handled in the slots encapsulating them.
+
+```c++
+void sayHello() {
+    std::cout << "Hello, my name is... Uhm, dunno...";
+}
+
+class Programmer {
+public:
+    void sayHello() {
+        std::cout << "Hello, my name is Peter!";
+    }
+}
+
+...
+
+Programmer peter;
+// Functor from normal function
+auto functor1 = hydrosig::make_fun(sayHello);
+// Functor from member method
+auto functor2 = hydrosig::make_fun(&peter, Programmer::sayHello);
+// Functor from any callable object
+auto functor3 = hydrosig::make_fun([](){ std::cout << "Welcome to Lambdaland!"; } );
+
+// Pointers to the functors are returned,
+// you need to dereference them...
+(*functor1)();   // Hello, my name is... Uhm, dunno...
+(*functor2)();   // Hello, my name is Peter!
+(*functor3)();   // Welcome to Lambdaland!
+
+// Dont forget to delete them afterwards!
+delete functor1;
+delete functor2;
+delete functor3;
+
+```
 
 For further details, see [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors).
 
@@ -176,7 +242,7 @@ emission might be a tiny bit slower, but on modern hardware, the overhead become
 ## Collected emission
 
 Sometimes you may need to monitor each slot upon emitting a signal, by processing the returned values. If you emit your
-signals normally, these values are swallowed by the call to emit. However, in Hydrosig, you can still get this data if 
+signals normally, these values are swallowed by the call to emit(). However, in Hydrosig, you can still get this data if 
 you need to, by using special types of signals. Each signal type has a nested class inside, called _collected_. You can
 declare the collected signal by using the class name _collected_ scoped with the normal signal type. Collected signals
 are similar to normal signals, but have an extended interface for collected emission. To emit them using collected mode,
