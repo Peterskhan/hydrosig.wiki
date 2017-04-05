@@ -174,3 +174,24 @@ emit_reverse() method. Same rules apply as for emit(), only the order of slot ac
 emission might be a tiny bit slower, but on modern hardware, the overhead becomes ignorable compared to the slot's execution itself.
 
 ## Collected emission
+
+Sometimes you may need to monitor each slot upon emitting a signal, by processing the returned values. If you emit your
+signals normally, these values are swallowed by the call to emit. However, in Hydrosig, you can still get this data if 
+you need to, by using special types of signals. Each signal type has a nested class inside, called _collected_. You can
+declare the collected signal by using the class name _collected_ scoped with the normal signal type. Collected signals
+are similar to normal signals, but have an extended interface for collected emission. To emit them using collected mode,
+you can call emit_collected() and emit_reverse_collected(). Calling emit() and emit_reverse() work similarly to normal 
+signals. It is important, that calling the signal's function call operator (just like in normal signals) refers to emit(),
+for collected emission you **must** use the prefixed method names. 
+
+The returned values of slot activations are collected by storing them in a list. Depending on your build 
+[configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration), either an std::list or a HList is returned,
+containing the collected values. Because of this type of collection, there are some limitations and prerequisites on the
+types that can be collected. The type of the collected values must be either Copy-constructible or Move-constructible.
+Sometimes you can work around this limitation by not using the values themselves but pointers to them (which are allways
+copy- and move-constructible as primitive data-types), but you may need to modify your functions or use custom wrappers.
+Most importantly, the return type of the slots must not be void, as in this case there would be no sense of collecting. If either of this two conditions are not met, it will cause a compile-time error. 
+
+For further details, see: [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+
+***
