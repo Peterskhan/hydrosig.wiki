@@ -6,7 +6,9 @@
     - [Creating slots](#creating-slots)
     - [Internal callbacks](#internal-callbacks)
     - [Connection objects](#connection-objects)
-- asdf
+- [Emitting signals](#emitting-signals)
+    - [Normal emission](#normal-emission)
+    - [Collected emission](#collected-emission)
 - ...
 
 ***
@@ -154,7 +156,7 @@ emit your signals. You can either emit your signals normally or in reverse order
 the returned value of your slot activations, or you can collect them for further processing. Either way, the 
 emission process is performed almost similarly by the signal object.
 
-## Emitting signals normally
+## Normal emission
 
 To emit your signal you can simply call it's emit() method, with the appropriate number of arguments. The slots
 connected to the signal will be fired in the same order you have connected them, and will receive the exact same
@@ -170,3 +172,5 @@ The emission process takes the blocking mechanism into consideration. If a signa
 If for some reason, you need to activate slots in the reverse order you have connected them, you can call the signal's
 emit_reverse() method. Same rules apply as for emit(), only the order of slot activation is reversed. Note, that reverse
 emission might be a tiny bit slower, but on modern hardware, the overhead becomes ignorable compared to the slot's execution itself.
+
+## Collected emission
