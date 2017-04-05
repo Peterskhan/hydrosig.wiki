@@ -50,6 +50,7 @@ member function, a lambda expression, an std::function or any functor-like
 object. If you connect to a class member function, you also have to provide
 an object that will execute it.
 
+First, lets make some callables:
 ```c++
 int meaningOfLife() { 
     return 42; 
@@ -65,9 +66,11 @@ public:
         return 42;
     }
 };
+```
 
-...
+Once you have something to connect, declare your signal with the appropriate signature, and call the it's _connect()_ method.
 
+```c++
 Human developer;
 hydrosig::signal<int()> mySignal;
 
@@ -116,6 +119,8 @@ fails, the called make_fun() returns a nullptr. Functors are activated via the f
 operator, declared in the appropriate _functor_base_ class. Created functors must be manually
 deleted, but deletion is automatically handled in the slots encapsulating them.
 
+Again, let's make something to create functors from:
+
 ```c++
 void sayHello() {
     std::cout << "Hello, my name is... Uhm, dunno...";
@@ -127,9 +132,11 @@ public:
         std::cout << "Hello, my name is Peter!";
     }
 }
+```
 
-...
+Then create the functors by calling _make_fun()_:
 
+```c++
 Programmer peter;
 // Functor from normal function
 auto functor1 = hydrosig::make_fun(sayHello);
@@ -137,18 +144,26 @@ auto functor1 = hydrosig::make_fun(sayHello);
 auto functor2 = hydrosig::make_fun(&peter, Programmer::sayHello);
 // Functor from any callable object
 auto functor3 = hydrosig::make_fun([](){ std::cout << "Welcome to Lambdaland!"; } );
+```
 
+If the functor creation was succesful, you can use the returned pointers to activate your functors:
+
+```c++
 // Pointers to the functors are returned,
 // you need to dereference them...
 (*functor1)();   // Hello, my name is... Uhm, dunno...
 (*functor2)();   // Hello, my name is Peter!
 (*functor3)();   // Welcome to Lambdaland!
+```
 
+As the functors were dynamically allocated on the heap, you must make sure to delete them, and give the
+memory back to the system:
+
+```c++
 // Dont forget to delete them afterwards!
 delete functor1;
 delete functor2;
 delete functor3;
-
 ```
 
 For further details, see [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors).
@@ -164,16 +179,24 @@ code, due to their sensitive nature within the library (object lifetime manageme
 etc.), altough in certain situations you have to manipulate them individually. For this purpose, you can
 use [connection objects](#connection-objects) returned from the signal's connect() method.
 
+Some test function:
+
 ```c++
 void printNumbers(int a, int b) {
     std::cout << a << " - " << b << std::endl;
 }
+```
 
-...
+Then you can create the slot by providing a pointer to the encapsulated functor:
 
+```c++
 // Creating the slot
 hydrosig::slot_0<void(int,int)> mySlot(hydrosig::make_fun(printNumbers));
+```
 
+The created slot now can be used as follows:
+
+```c++
 // Activating the slot
 mySlot.activate(20,17);
 
@@ -181,7 +204,6 @@ mySlot.activate(20,17);
 mySlot.block();
 
 // etc.
-...
 ```
 
 For further details, see: [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
@@ -195,20 +217,37 @@ With one of the participating object's destroyed, the connection can not be main
 could be solved, if the objects would be able to notify the other participants about their destruction. In
 Hydrosig, this kind of automatic notifications are supported. 
 
+This snippet will illustrate when can you encounter problems without automatic disconnection. I'll use some
+of the code written earlier in this section:
 ```c++
-...
-
 Human* peter = new Human();
 hydrosig::signal<int()> mySignal;
 
 // Connecting to the object
 mySignal.connect(peter, Human::howOldAreYou);
 
+// Emitting the signal
+mySignal.emit();
+
 // Deleting the object (poor me...)
 delete peter;
+```
 
-// What would happen now?
+Nothing wrong here, until you try to emit `mySignal` again:
+
+```c++
 mySignal.emit();
+
+// What happens now?
+// The signal activates it's slot,
+// the slot activates it's functor,
+// then the functor calls...
+// Well the functor references deleted 
+// memory, and the application crashes.
+
+// A short line of code would erase the problem, if
+// placed before the second emission:
+mySignal.disconnect(peter, Human::howOldAreYou);
 ```
 
 If the signal object is destroyed, it will automatically delete all of it's slots. Deleted slots can optionally 
@@ -219,6 +258,8 @@ If an object derived from _trackable_ is destroyed, it will first notify the slo
 will delete it's internal functor, and ask the signal to delete it from the slot-list. Signals and slots are derived 
 from _trackable_ themselves.
 
+Let's see how can you fix the `Human` class:
+
 ```c++
 class SmartHuman : public hydrosig::trackable {
 public:
@@ -226,9 +267,11 @@ public:
         return 42;
     }
 };
+```
 
-...
+Then you can use `SmartHuman` as you would think:
 
+```c++
 SmartHuman* peter = new SmartHuman();
 hydrosig::signal<int()> mySignal;
 
@@ -274,7 +317,7 @@ objects are handles to the internal slot that is created within the signal. Usin
 is necessary, as slots are sensitive internal components within the library, and are dynamically allocated. If someone
 could accidentally delete them, or modify them it could cause the whole application the crash or malfunction. The
 connection object allows you to access the represented slot's whole public interface. You can use them to manually
-block the slot, or activate it (activation is may be necessary if the slot operates on a lambda-expression).
+block the slot, or activate it (activation may be necessary if the slot operates on a lambda-expression).
 Connections are also able to uniquely identify their slots, and can be provided as an argument to the signal's disconnect() method, allowing you to now disconnect anonymous callables.
 
 ```c++
@@ -319,6 +362,8 @@ the provided set of arguments. If at any point a slot throws an exception, it is
 so you can handle it yourself. Because of this behaviour, it is recommended not to connect slots, that could throw
 exceptions, but if you really need to do so, you should place the call to emit() into a try-catch block. 
 
+Some test functions:
+
 ```c++
 void first(int number) {
     std::cout << "First: " << number << std:: endl;
@@ -333,21 +378,27 @@ void flameThrower(int number) {
         throw "FLAME!!!";
     }
 }
+```
 
-...
+Connect and the first two functions, and call emit() so you can see the order of emission:
 
+```c++
 hydrosig::signal<void(int)> mySignal;
 
 mySignal.connect(first);
 mySignal.connect(second);
 
-mySignal.emit(11);    // Output will be: First: 11
-                      //                 Second: 11
+mySignal.emit(11);            // Output will be: First: 11, Second: 11
+mySignal.emit_reverse(11);    // Output will be: Second: 11, First: 11
+```
 
+Potentially throwing functions should be treated carefully:
+
+```c++
 // Connecting to function that may throw
 mySignal.connect(flameThrower);
 
-// Now emit() must be put in a try-catch
+// Now emit() must be put in a try-catch block
 try {
     mySignal.emit(11);
 }
@@ -374,6 +425,8 @@ you can call emit_collected() and emit_reverse_collected(). Calling emit() and e
 signals. It is important, that calling the signal's function call operator (just like in normal signals) refers to emit(),
 for collected emission you **must** use the prefixed method names. 
 
+The test function for now:
+
 ```c++
 int dirtyGlobalNumber = 0;
 
@@ -381,9 +434,11 @@ int increaseDirtyGlobal() {
     dirtyGlobalNumber++;
     return dirtyGlobalNumber;
 }
+```
 
-...
+You can create and use _collected signals_ as follows:
 
+```c++
 // Declare the collected signal type
 hydrosig::signal<int()>::collected myCollectedSignal;
 
@@ -394,7 +449,11 @@ myCollectedSignal.connect(increaseDirtyGlobal);
 myCollectedSignal.connect(increaseDirtyGlobal);
 myCollectedSignal.connect(increaseDirtyGlobal);
 myCollectedSignal.connect(increaseDirtyGlobal);
+```
 
+Now you can emit `myCollectedSignal` in collected mode:
+
+```c++
 // Emitting the signal in collected mode
 std::list<int> results = myCollectedSignal.emit_collected();
 
