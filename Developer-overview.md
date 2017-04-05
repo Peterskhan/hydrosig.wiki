@@ -9,7 +9,12 @@
 - [Emitting signals](#emitting-signals)
     - [Normal emission](#normal-emission)
     - [Collected emission](#collected-emission)
-- ...
+- [Blocking mechanism](#blocking-mechanism)
+    - [Blocking signals](#blocking-signals)
+    - [Blocking slots](#blocking-slots)
+- [Terminating connections](#terminating-connections)
+    - [Using connecting signature](#using-connecting-signature)
+    - [Using connection objects](#using-connection-objects)
 
 ***
 
@@ -481,3 +486,18 @@ Most importantly, the return type of the slots must not be void, as in this case
 For further details, see: [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
 
 ***
+
+# Blocking mechanims
+
+## Blocking signals
+
+## Blocking slots
+
+***
+
+# Terminating connections
+
+## Using connecting signature
+
+## Using connection objects
+
