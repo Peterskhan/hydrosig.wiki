@@ -164,6 +164,26 @@ code, due to their sensitive nature within the library (object lifetime manageme
 etc.), altough in certain situations you have to manipulate them individually. For this purpose, you can
 use [connection objects](#connection-objects) returned from the signal's connect() method.
 
+```c++
+void printNumbers(int a, int b) {
+    std::cout << a << " - " << b << std::endl;
+}
+
+...
+
+// Creating the slot
+hydrosig::slot_0<void(int,int)> mySlot(hydrosig::make_fun(printNumbers));
+
+// Activating the slot
+mySlot.activate(20,17);
+
+// Blocking the slot
+mySlot.block();
+
+// etc.
+...
+```
+
 For further details, see: [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
 
 ## Internal callbacks
@@ -175,6 +195,22 @@ With one of the participating object's destroyed, the connection can not be main
 could be solved, if the objects would be able to notify the other participants about their destruction. In
 Hydrosig, this kind of automatic notifications are supported. 
 
+```c++
+...
+
+Human* peter = new Human();
+hydrosig::signal<int()> mySignal;
+
+// Connecting to the object
+mySignal.connect(peter, Human::howOldAreYou);
+
+// Deleting the object (poor me...)
+delete peter;
+
+// What would happen now?
+mySignal.emit();
+```
+
 If the signal object is destroyed, it will automatically delete all of it's slots. Deleted slots can optionally 
 notify objects connected to them. In order to be able to receive these notifications from slots, the connected 
 object must be derived from the base class [trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable). 
@@ -182,6 +218,29 @@ Connections can be terminated the other way around. If your object needs to auto
 If an object derived from _trackable_ is destroyed, it will first notify the slot it is connected to. Then the slot 
 will delete it's internal functor, and ask the signal to delete it from the slot-list. Signals and slots are derived 
 from _trackable_ themselves.
+
+```c++
+class SmartHuman : public hydrosig::trackable {
+public:
+    int howOldAreYou() {
+        return 42;
+    }
+};
+
+...
+
+SmartHuman* peter = new SmartHuman();
+hydrosig::signal<int()> mySignal;
+
+// Connecting the smart object
+mySignal.connect(peter,SmartHuman::howOldAreYou);
+
+// Delete the object (why me again??? -.- )
+delete peter;
+
+// It's okay now
+mySignal.emit();
+```
 
 If you keep in mind to make use of the _trackable_ base class, you mostly don't have to take care of manual 
 disconnection. Otherwise, make sure to always disconnect established connections before either the signal or the
@@ -194,11 +253,20 @@ For further details, see: [Trackable](https://github.com/Peterskhan/hydrosig/wik
 In signal-slot systems, specific connections are mostly unnecessary to be maintained individually. When you connect
 to an object's method, or a global function, and you need to activate it without involving the signal, you can 
 simply call the desired function directly. If you need to disconnect the connection, you can call disconnect() on 
-the signal with the same parameters, you called connect() with. Mostly if you need the blocking mechanism, you want
-to block the whole signal from emission, not just a specific slot. Altough in certain situations, you may need to
-operate on specific individual connections. For example, how do you disconnect a slot created from an anonymous
-function, like a lambda expression? What about a custom functor or an std::function? What if for some reason you really
-want to block only a specific connection?
+the signal with the same parameters, you called connect() with. If you need the blocking mechanism, you mostly want
+to block the whole signal, not just a specific slot. Altough in certain situations, you may need to operate on specific individual connections. For example, how do you disconnect a slot created from an anonymous function, like a lambda expression? What about a custom functor or an std::function? What if for some reason you really want to block only a specific connection?
+
+```c++
+hydrosig::signal<void()> mySignal;
+mySignal.connect([](){ /* Code that unlimits your credit-card... */ }; );
+mySignal.connect([](){ /* Code that erases your hard-drive... */ }; );
+
+// Now how do you disconnect the bad one?
+
+// Oops... 
+// Nevermind, I'll buy a new hard-drive ;)
+mySignal.emit();
+```
 
 When you call a signal's connect() method, if the connection is succesfully established (no exceptions are thrown),
 you can use the returned [connection object](https://github.com/Peterskhan/hydrosig/wiki/Connections). Connection
@@ -208,6 +276,24 @@ could accidentally delete them, or modify them it could cause the whole applicat
 connection object allows you to access the represented slot's whole public interface. You can use them to manually
 block the slot, or activate it (activation is may be necessary if the slot operates on a lambda-expression).
 Connections are also able to uniquely identify their slots, and can be provided as an argument to the signal's disconnect() method, allowing you to now disconnect anonymous callables.
+
+```c++
+hydrosig::signal<void()> mySignal;
+auto good = mySignal.connect([](){ /* Code that unlimits your credit-card... */ }; );
+auto bad  = mySignal.connect([](){ /* Code that erases your hard-drive... */ }; );
+
+// Blocking the bad one
+bad.block()
+
+// Calling the good one, even tho it's anonymous
+good();       // good.activate() would also work
+
+// Using the connection object for disconnecting
+mySignal.disconnect(bad);
+
+// Have fun! 
+mySignal.emit();
+```
 
 For further details, see: [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
 
@@ -227,11 +313,49 @@ emission process is performed almost similarly by the signal object.
 To emit your signal you can simply call it's emit() method, with the appropriate number of arguments. The slots
 connected to the signal will be fired in the same order you have connected them, and will receive the exact same
 arguments, you have provided to the emit() method. If you emit this way, the returned values are swallowed. In 
-case you want to monitor the returned values of the slots, you can use [collected signals](#collected-signals).
+case you want to monitor the returned values of the slots, you can use [collected signals](#collected-emission).
 When you call emit(), the signal will forward iterate trough it's internal slot-list, and activate the slots with
 the provided set of arguments. If at any point a slot throws an exception, it is caught and rethrown by the signal,
 so you can handle it yourself. Because of this behaviour, it is recommended not to connect slots, that could throw
 exceptions, but if you really need to do so, you should place the call to emit() into a try-catch block. 
+
+```c++
+void first(int number) {
+    std::cout << "First: " << number << std:: endl;
+}
+
+void second(int number) {
+    std::cout << "Second: " << number << std:: endl;
+}
+
+void flameThrower(int number) {
+    if(number != 42) {
+        throw "FLAME!!!";
+    }
+}
+
+...
+
+hydrosig::signal<void(int)> mySignal;
+
+mySignal.connect(first);
+mySignal.connect(second);
+
+mySignal.emit(11);    // Output will be: First: 11
+                      //                 Second: 11
+
+// Connecting to function that may throw
+mySignal.connect(flameThrower);
+
+// Now emit() must be put in a try-catch
+try {
+    mySignal.emit(11);
+}
+catch(const char* exc)
+{
+    std::cout << "The house is on fire!" << std::endl;
+}
+```
 
 The emission process takes the blocking mechanism into consideration. If a signal is blocked, and you call emit(), the function will return immediately without performing any other operations. It is the signal's responsibility to take the blocking state of individual slots into account. If while iterating, a signal encounters a blocked (or empty, thus invalid) slot, it will simply ignore it, and move to the next one. 
 
@@ -249,6 +373,39 @@ are similar to normal signals, but have an extended interface for collected emis
 you can call emit_collected() and emit_reverse_collected(). Calling emit() and emit_reverse() work similarly to normal 
 signals. It is important, that calling the signal's function call operator (just like in normal signals) refers to emit(),
 for collected emission you **must** use the prefixed method names. 
+
+```c++
+int dirtyGlobalNumber = 0;
+
+int increaseDirtyGlobal() {
+    dirtyGlobalNumber++;
+    return dirtyGlobalNumber;
+}
+
+...
+
+// Declare the collected signal type
+hydrosig::signal<int()>::collected myCollectedSignal;
+
+// Connect the function multiple times...
+// Connecting other functions would also work as expected
+myCollectedSignal.connect(increaseDirtyGlobal);
+myCollectedSignal.connect(increaseDirtyGlobal);
+myCollectedSignal.connect(increaseDirtyGlobal);
+myCollectedSignal.connect(increaseDirtyGlobal);
+myCollectedSignal.connect(increaseDirtyGlobal);
+
+// Emitting the signal in collected mode
+std::list<int> results = myCollectedSignal.emit_collected();
+
+// Iterating trough the result-list
+for(auto it = results.begin(); it != results.end(); i++) {
+    std::cout << *it << " ";
+}
+
+// The output would be:
+// 1 2 3 4 5
+```
 
 The returned values of slot activations are collected by storing them in a list. Depending on your build 
 [configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration), either an std::list or a HList is returned,
