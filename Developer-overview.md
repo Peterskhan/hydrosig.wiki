@@ -9,6 +9,8 @@
 - asdf
 - ...
 
+***
+
 # What is this wiki?
 This overview is intended to describe how the Hydrosig library works behind the scenes.
 Each module of the library has a dedicated wiki-page, which explains how these individual
@@ -23,6 +25,8 @@ For further details, see each component's wiki page:
 - [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
 - [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
 - [Wrappers](https://github.com/Peterskhan/hydrosig/wiki/Wrappers)
+
+***
 
 # Establishing connections
 The main purpose of the Hydrosig library, is to provide a signal-slot mechanism to the programmer.
@@ -138,3 +142,31 @@ block the slot, or activate it (activation is may be necessary if the slot opera
 Connections are also able to uniquely identify their slots, and can be provided as an argument to the signal's disconnect() method, allowing you to now disconnect anonymous callables.
 
 For further details, see: [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
+
+***
+
+# Emitting signals
+
+Once you have connected some slots to your signals, you can start using the library for your purposes. The 
+activation process of the connected slots, is called signal emission. When you emit a signal, it will iterate
+trough all of the slots connected to it, and fire the attached callable. There are different ways, how you can
+emit your signals. You can either emit your signals normally or in reverse order of connection. You can ignore
+the returned value of your slot activations, or you can collect them for further processing. Either way, the 
+emission process is performed almost similarly by the signal object.
+
+## Emitting signals normally
+
+To emit your signal you can simply call it's emit() method, with the appropriate number of arguments. The slots
+connected to the signal will be fired in the same order you have connected them, and will receive the exact same
+arguments, you have provided to the emit() method. If you emit this way, the returned values are swallowed. In 
+case you want to monitor the returned values of the slots, you can use [collected signals](#collected-signals).
+When you call emit(), the signal will forward iterate trough it's internal slot-list, and activate the slots with
+the provided set of arguments. If at any point a slot throws an exception, it is caught and rethrown by the signal,
+so you can handle it yourself. Because of this behaviour, it is recommended not to connect slots, that could throw
+exceptions, but if you really need to do so, you should place the call to emit() into a try-catch block. 
+
+The emission process takes the blocking mechanism into consideration. If a signal is blocked, and you call emit(), the function will return immediately without performing any other operations. It is the signal's responsibility to take the blocking state of individual slots into account. If while iterating, a signal encounters a blocked (or empty, thus invalid) slot, it will simply ignore it, and move to the next one. 
+
+If for some reason, you need to activate slots in the reverse order you have connected them, you can call the signal's
+emit_reverse() method. Same rules apply as for emit(), only the order of slot activation is reversed. Note, that reverse
+emission might be a tiny bit slower, but on modern hardware, the overhead becomes ignorable compared to the slot's execution itself.
