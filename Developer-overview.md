@@ -21,10 +21,10 @@
 # What is this wiki?
 This overview is intended to describe how the Hydrosig library works behind the scenes.
 Each module of the library has a dedicated wiki-page, which explains how these individual
-parts are implemented. This page summarizes how these components work together, forming a 
-working whole.
+parts are implemented. This page summarizes how these components work together, to provide
+the desired functionality.
 
-For further details, see each component's wiki page:
+For further details on each component, see their dedicated wiki pages:
 - [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
 - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
 - [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
