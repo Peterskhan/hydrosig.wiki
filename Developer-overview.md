@@ -196,7 +196,7 @@ Then you can create the slot by providing a pointer to the encapsulated functor:
 
 ```c++
 // Creating the slot
-hydrosig::slot_0<void(int,int)> mySlot(hydrosig::make_fun(printNumbers));
+hydrosig::slot_2<void(int,int)> mySlot(hydrosig::make_fun(printNumbers));
 ```
 
 The created slot now can be used as follows:
