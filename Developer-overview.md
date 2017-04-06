@@ -481,7 +481,7 @@ The returned values of slot activations are collected by storing them in a list.
 [configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration), either an std::list or a HList is returned,
 containing the collected values. Because of this type of collection, there are some limitations and prerequisites on the
 types that can be collected. The type of the collected values must be either Copy-constructible or Move-constructible.
-Sometimes you can work around this limitation by not using the values themselves but pointers to them (which are allways
+Sometimes you can work around this limitation by not using the values themselves but pointers to them (which are always
 copy- and move-constructible as primitive data-types), but you may need to modify your functions or use custom wrappers.
 Most importantly, the return type of the slots must not be void, as in this case there would be no sense of collecting. If either of this two conditions are not met, it will cause a compile-time error. 
 
