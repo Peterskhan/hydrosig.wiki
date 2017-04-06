@@ -661,15 +661,19 @@ mySignal.emit(1,1);
 // Easy stuff...
 ```
 Same rules apply for disconnecting member methods, just call `disconnect()` with a pointer to the object, and the
-method name (scoped with the name of the class).
+method name, scoped with the name of the class, like:
+
+```c++
+mySignal.disconnect(&object, MyClass::fancyFunction);
+```
 
 For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
 
 ## Using connection objects
 
 In the previous topic, you have seen how to disconnect slots, using the same syntax as for connecting them. What did
-we do exactly? Indeed, we have uniquely identified the callable by naming it. For normal functions naming stands
+we do exactly? Indeed, we have uniquely identified the callable by naming it. For normal functions, naming stands
 for just using the function name, for member methods it is supplemented with a pointer to the object instance. But there are some situations, when you can not name the callable you have once connected. Just try to name a lambda-expression.
-Do you see the difference? The problem is similar with other object-type callables like std::functions or custom functors (even that they have names, the language permits you to compare them in most situations).
+Do you see the difference? The problem is similar with other object-type callables, like std::functions or custom functors (even that they have names, the language permits you to compare them in most situations).
 
 For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
