@@ -19,10 +19,10 @@
 ***
 
 # What is this wiki?
-This overview is intended to describe how the Hydrosig library works behind the scenes.
+This is an overview, intended to describe how the Hydrosig library works behind the scenes.
 Each module of the library has a dedicated wiki-page, which explains how these individual
-parts are implemented. This page summarizes how these components work together, to provide
-the desired functionality.
+parts are implemented, showing code samples from the actual source files. This page summarizes 
+how these components work together, to provide the signal-slot mechanism's functionality.
 
 For further details on each component, see their dedicated wiki pages:
 - [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
