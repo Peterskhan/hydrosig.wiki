@@ -211,7 +211,7 @@ mySlot.block();
 // etc.
 ```
 
-For further details, see: [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
+For further details, see: [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots).
 
 ## Internal callbacks
 In Hydrosig, the signal-slot mechanism is implemented by using callbacks. This form of inter-object 
@@ -294,7 +294,7 @@ If you keep in mind to make use of the _trackable_ base class, you mostly don't 
 disconnection. Otherwise, make sure to always disconnect established connections before either the signal or the
 connected object is destroyed.
 
-For further details, see: [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
+For further details, see: [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable).
 
 ## Connection objects
  
@@ -347,7 +347,7 @@ mySignal.disconnect(bad);
 mySignal.emit();
 ```
 
-For further details, see: [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
+For further details, see: [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections).
 
 ***
 
@@ -483,7 +483,7 @@ Sometimes you can work around this limitation by not using the values themselves
 copy- and move-constructible as primitive data-types), but you may need to modify your functions or use custom wrappers.
 Most importantly, the return type of the slots must not be void, as in this case there would be no sense of collecting. If either of this two conditions are not met, it will cause a compile-time error. 
 
-For further details, see: [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+For further details, see: [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
 
 ***
 
@@ -565,7 +565,7 @@ for(auto it = results.begin(); it != results.end(); it++) {
 // There should be no output, as the list is empty
 ```
 
-For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
 
 ## Blocking slots
 
@@ -612,7 +612,7 @@ secondConnection.block();
 mySignal.emit()   // Output: The first one
 ```
 
-For further details, see [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
+For further details, see [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots).
 
 ***
 
@@ -667,7 +667,7 @@ method name, scoped with the name of the class, like:
 mySignal.disconnect(&object, MyClass::fancyFunction);
 ```
 
-For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
 
 ## Using connection objects
 
@@ -699,4 +699,4 @@ mySignal.disconnect(bello);
 mySignal.emit();    // *** No output ***
 ```
 
-For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
