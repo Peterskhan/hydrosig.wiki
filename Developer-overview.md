@@ -308,8 +308,8 @@ Let me show you an example:
 
 ```c++
 hydrosig::signal<void()> mySignal;
-mySignal.connect([](){ /* Code that unlimits your credit-card... */ }; );
-mySignal.connect([](){ /* Code that erases your hard-drive... */ }; );
+mySignal.connect([](){ /* Code that unlimits your credit-card... */ } );
+mySignal.connect([](){ /* Code that erases your hard-drive... */ } );
 
 // Now how do you disconnect the bad one?
 
@@ -331,8 +331,8 @@ This snippet illustrates, how connection objects can be used:
 
 ```c++
 hydrosig::signal<void()> mySignal;
-auto good = mySignal.connect([](){ /* Code that unlimits your credit-card... */ }; );
-auto bad  = mySignal.connect([](){ /* Code that erases your hard-drive... */ }; );
+auto good = mySignal.connect([](){ /* Code that unlimits your credit-card... */ } );
+auto bad  = mySignal.connect([](){ /* Code that erases your hard-drive... */ } );
 
 // Blocking the bad one
 bad.block()
@@ -674,6 +674,29 @@ For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/S
 In the previous topic, you have seen how to disconnect slots, using the same syntax as for connecting them. What did
 we do exactly? Indeed, we have uniquely identified the callable by naming it. For normal functions, naming stands
 for just using the function name, for member methods it is supplemented with a pointer to the object instance. But there are some situations, when you can not name the callable you have once connected. Just try to name a lambda-expression.
-Do you see the difference? The problem is similar with other object-type callables, like std::functions or custom functors (even that they have names, the language permits you to compare them in most situations).
+Do you see the difference? The problem is similar with other object-type callables, like std::functions or custom functors (even that they have names, the language permits you to compare them in most situations). As you can not use the connecting syntax, you must use another way to identify your connections. As you may have noticed, connection objects do
+the exact same thing. Hydrosig signals accept connection objects as an argument to their `disconnect()` method. Using
+them is just as easy as using the connecting syntax, but may be a little bit unfamiliar for the first time. It's worth
+mentioning, that using connection objects for disconnecting is allways faster than using the connecting syntax, as no
+complex comparisons and type-casts are necessary, the signal only compares it's slot pointer with the slot pointer used
+by the connection object.
+
+An example will help you to understand:
+
+```c++
+hydrosig::signal<void()> mySignal;
+
+// Connecting anonymous functions
+auto hello = mySignal.connect([](){ std::cout << "Hello "; } );
+auto bello = mySignal.connect([](){ std::cout << "Bello "; } );
+
+mySignal.emit();    // Hello Bello
+
+mySignal.disconnect(hello);
+mySignal.emit();    // Bello   
+
+mySignal.disconnect(bello);
+mySignal.emit();    // *** No output ***
+```
 
 For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
