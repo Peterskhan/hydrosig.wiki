@@ -565,9 +565,54 @@ for(auto it = results.begin(); it != results.end(); it++) {
 // There should be no output, as the list is empty
 ```
 
-For further information, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
 
 ## Blocking slots
+
+You may not want to block the whole signal, just some specific slots. As slots are normally unreachable for application
+code, you can not call block() on them directly. Blocking specific slots is accomplished by using the connection objects, which represent them. If you want to block a slot, just simply call block() on the connection object that was returned when connecting to the signal. Upon emission, signals will check if the slots are blocked when they iterate over them,
+and in this case, will skip over them. Slots can be unblocked by calling unblock() on their connection object. It is important to note, that the blocked state of slots are separated from the state of their holding signal, this is why 
+it's possible to block individual slots separately. The blocking interface for slots is similar to signal's interface.
+
+Let's look at some demonstration. Test functions are:
+
+```c++
+void first() {
+    std::cout << "The first one" << std::endl;
+}
+
+void second() {
+    std::cout << "The second one" << std::endl;
+}
+```
+
+Now make some connections:
+
+```c++
+hydrosig::signal<void()> mySignal;
+auto firstConnection = mySignal.connect(first);
+auto secondConnection = mySignal.connect(second);
+```
+
+And see the blocking in action:
+
+```c++
+// Both functions are unblocked
+mySignal.emit();  // Output: The first one
+                  //         The second one
+
+// Blocking the first() function
+firstConnection.block();
+mySignal.emit();  // Output: The second one
+
+firstConnection.unblock();
+
+// Blocking the second() function
+secondConnection.block();
+mySignal.emit()   // Output: The first one
+```
+
+For further details, see [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
 
 ***
 
