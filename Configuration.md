@@ -3,6 +3,8 @@ _*** This page will be extended later. ***_
 To modify the build configuration of Hydrosig, address these
 macros in the [macros.h](https://github.com/Peterskhan/hydrosig/blob/master/src/macros.h) header.
 
+***
+
 Enables the usage of containers provided by the
 Hydrogen framework. Define this macro if the
 sources of Hydrogen are available. If the sources
@@ -11,6 +13,7 @@ the STL containers will be used across the library.
 
 /// #define HYDROSIG_USE_HYDROGEN_CONTAINERS
 
+***
 
 Enables the usage of thread synchronisation
 primitives. Define this macro if multithreading
@@ -20,6 +23,7 @@ the overhead of unnecessary synchronisation.
 
 /// #define HYDROSIG_USE_THREAD_SYNCHRONISATION
 
+***
 
 Enables the usage of thread synchronisation
 primitives provided by the Hydrogen framework.
