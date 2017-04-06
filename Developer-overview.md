@@ -623,8 +623,8 @@ and a slot is called _disconnection_. Connections may be necessary to terminate 
 either the signal or the connected object gets destroyed. If that happens, the connection must be terminated to avoid
 application crash on the next signal emission. Deriving your objects from [trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable) can solve this problem, but you may still want to disconnect
 objects before their own destruction. Disconnecting is performed by using the signal's interface, which is implemented
-as numerous templated overloads for the `disconnect()` method. There are two ways you can choose from, which are 
-discussed below.
+as numerous templated overloads for the `disconnect()` method. There are two ways you can choose for disconnection, 
+they are both discussed below.
 
 ## Using connecting signature
 
