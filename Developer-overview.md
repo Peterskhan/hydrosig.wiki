@@ -25,6 +25,7 @@ parts are implemented, showing code samples from the actual source files. This p
 how these components work together, to provide the signal-slot mechanism's functionality.
 
 For further details on each component, see their dedicated wiki pages:
+*** These pages are not yet populated, but I'm working on it. ***
 - [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
 - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
 - [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
