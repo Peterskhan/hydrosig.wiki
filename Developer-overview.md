@@ -677,7 +677,7 @@ for just using the function name, for member methods it is supplemented with a p
 Do you see the difference? The problem is similar with other object-type callables, like std::functions or custom functors (even that they have names, the language permits you to compare them in most situations). As you can not use the connecting syntax, you must use another way to identify your connections. As you may have noticed, connection objects do
 the exact same thing. Hydrosig signals accept connection objects as an argument to their `disconnect()` method. Using
 them is just as easy as using the connecting syntax, but may be a little bit unfamiliar for the first time. It's worth
-mentioning, that using connection objects for disconnecting is allways faster than using the connecting syntax, as no
+mentioning, that using connection objects for disconnecting is always faster than using the connecting syntax, as no
 complex comparisons and type-casts are necessary, the signal only compares it's slot pointer with the slot pointer used
 by the connection object.
 
