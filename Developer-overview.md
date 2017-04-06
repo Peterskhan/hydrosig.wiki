@@ -628,19 +628,17 @@ discussed below.
 
 ## Using connecting signature
 
-It feels natural to use similar syntax for disconnecting as you do for connecting. For normal functions and member methods, you can use this kind of disconnection. In Hydrosig, connections are maintained by using callbacks. For the
-two types of callables mentioned, regular function pointers are used. When you call `disconnect()` the signal iterates
-over it's internal slot list, and checks whether the current slot refers to the function you want to disconnect, by 
-comparing their functors trough the provided interface. Comparing the same kind of functors is trivial, but the langauge
-does not allow programmers to compare pointers to **regular** functions with pointers to **member** methods. Similar problem arises when the signal needs to compare with a slot containing a fuctor for an object-type callable (like a lambda-expression or std::function). Functor types are implemented in a way, that they can be compared with functors
+It feels natural to use similar syntax for disconnecting as you do for connecting. For normal functions and member methods, you can get along using this way. In Hydrosig, connections are maintained by using callbacks. For the
+two types of callables mentioned, ordinary function pointers are used. When you call `disconnect()`, the signal iterates
+trough it's internal slot-list, and checks whether the current slot refers to the function you want to disconnect, by 
+comparing functors to it, trough the provided interface. Comparing the same kind of functors is trivial, but the langauge
+does not allow programmers to compare pointers to **regular** functions, with pointers to **member** methods. Similar problem arises when the signal needs to compare with a slot, containing a fuctor for an object-type callable (like a lambda-expression or an std::function). Functor types are implemented in a way, that they can be compared with functors
 referring to the same type of callables. The limitations are bypassed, by creating a temporary functor from the callable
-signature you provide to `disconnect()`, trying to cast it to the type of the currently examined slot. If the conversion
-succeeds, the functors can be compared normally. If it fails, the functors can not refer to the same callable, and the
-iteration continues. Upon the first match, callbacks to the signal are removed from the slot (to avoid circular calls, as the slots destruction callback would ask the signal to delete it again), it is deleted by the signal and removed from the internal slot-list. It is important to note, that upon calling `disconnect()`, only one of the established connections for
-the same callable is removed, if you have multiple slots referring to it, you must disconnect multiple amounts of times.
+signature you provide to `disconnect()`, trying to cast it to the type of the currently examined slot"s functor. If the conversion succeeds, the functors can be compared normally. If it fails, the functors can not refer to the same callable, and the iteration continues. Upon the first match, callbacks to the signal are removed from the slot (to avoid circular calls, see [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots), it is deleted by the signal and removed from the internal slot-list. It is important to note, that upon calling `disconnect()`, only one of the established connections for
+the same callable is removed, if you have multiple slots referencing it, you must disconnect multiple times.
 
 This example shows, how easily you can disconnect a slot using the same syntax you used for connecting.
-Our test function is as complex as usually:
+Our test function is as complex as usual:
 
 ```c++
 int veryHardMath(int a, int b) {
@@ -649,7 +647,7 @@ int veryHardMath(int a, int b) {
 }
 ```
 
-Now see the procedure of disconnection:
+Now see the how to use `disconnect()`:
 
 ```c++
 hydrosig::signal<int(int,int)> mySignal;
@@ -662,13 +660,13 @@ mySignal.connect(veryHardMath);
 mySignal.disconnect(veryHardMath);
 
 // There is still an output, as we only
-// disconnected the first slot we created
-// from veryHardMath();
+// disconnected the first slot we have
+// created from veryHardMath();
 mySignal.emit(1,1);
 
 // Easy stuff...
 ```
-For disconnecting member methods, same rules apply, just call `disconnect()` with a pointer to the object, and the
+Same rules apply for disconnecting member methods, just call `disconnect()` with a pointer to the object, and the
 method name (scoped with the name of the class).
 
 For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
@@ -676,9 +674,8 @@ For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/S
 ## Using connection objects
 
 In the previous topic, you have seen how to disconnect slots, using the same syntax as for connecting them. What did
-we do exactly by that? In fact, we have uniquely identified the callable by naming it. For normal functions it stands
-for just using the function name, for member methods supplemented with a pointer to the object instance. But there are
-some situations, when you can not name again the callable you have just connected. Just try to name a lambda-expression.
-The problems is similar with other object-type callables like std::functions or custom functors (even that they have names, the language permits you to compare them in most situations)
+we do exactly? Indeed, we have uniquely identified the callable by naming it. For normal functions naming stands
+for just using the function name, for member methods it is supplemented with a pointer to the object instance. But there are some situations, when you can not name the callable you have once connected. Just try to name a lambda-expression.
+Do you see the difference? The problem is similar with other object-type callables like std::functions or custom functors (even that they have names, the language permits you to compare them in most situations).
 
-For futher details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
+For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
