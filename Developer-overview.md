@@ -254,36 +254,25 @@ For further details, see: [Trackable](../wiki/Trackable).
 
 ## Connection objects
  
-In signal-slot systems, specific connections are mostly unnecessary to be maintained individually. When you connect
-to an object's method, or a global function, and you need to activate it without involving the signal, you can 
-simply call the desired function directly. If you need to disconnect the connection, you can call `disconnect()` on 
-the signal with the same parameters, you called `connect()` with. If you need the blocking mechanism, you mostly want
-to block the whole signal, not just a specific slot. Altough in certain situations, you may need to operate on specific individual connections. For example, how do you disconnect a slot created from an anonymous function, like a lambda expression? What about a custom functor or an std::function? What if for some reason you really want to block only a specific connection?
+In signal-slot systems, specific connections are mostly unnecessary to be operated on individually. When you connect to an object's method, or a global function, and you need to activate it without involving the signal, you can simply call the desired function _directly_. If you need to terminate the connection, you can call `disconnect()` on the signal with the same parameters, you called `connect()` with. If you need to block connections, you mostly want to block _the whole signal_, not just a specific slot. Altough in certain situations, you may need to operate on specific individual connections. For example, how do you disconnect a slot created from an **anonymous** function, like a lambda-expression? What about a custom functor or an std::function? What if for some reason you really want to block only a specific connection?
 
-Let me show you an example:
+Let me show you an oversimplified example:
 
 ```c++
 hydrosig::signal<void()> mySignal;
 mySignal.connect([](){ /* Code that unlimits your credit-card... */ } );
 mySignal.connect([](){ /* Code that erases your hard-drive... */ } );
 
-// Now how do you disconnect the bad one?
+// Now, how do you disconnect the bad one?
 
 // Oops... 
 // Nevermind, I'll buy a new hard-drive ;)
 mySignal.emit();
 ```
 
-When you call a signal's `connect()` method, if the connection is succesfully established (no exceptions are thrown),
-you can use the returned [connection object](../wiki/Connections). Connection
-objects are handles to the internal slot that is created within the signal. Using this wrapper class around slots
-is necessary, as slots are sensitive internal components within the library, and are dynamically allocated. If someone
-could accidentally delete them, or modify them it could cause the whole application the crash or malfunction. The
-connection object allows you to access the represented slot's whole public interface. You can use them to manually
-block the slot, or activate it (activation may be necessary if the slot operates on a lambda-expression).
-Connections are also able to uniquely identify their slots, and can be provided as an argument to the signal's `disconnect()` method, allowing you to now disconnect anonymous callables.
+When you call a signal's `connect()` method, if the connection is succesfully established, you can use the returned [connection object](../wiki/Connections). Connections are **handles** to the internal slot that is created within the signal. Using this _interface class_ between application code and slots is necessary, as slots are sensitive internal components within the library, and must not be modified manually. If someone could accidentally delete or modify them, it could cause the whole application the crash or malfunction. The connection allows you to access the represented slot's whole **public interface**. You can use it to _manually_ block or activate the slot (activation method may be necessary if the slot operates on an anonymous callable). Connections are also able to uniquely **identify** their slots, and can be provided as an argument to the signal's `disconnect()` method, allowing you to  disconnect anonymous callables.
 
-This snippet illustrates, how connection objects can be used:
+This snippet illustrates, how connections can be used:
 
 ```c++
 hydrosig::signal<void()> mySignal;
@@ -309,12 +298,7 @@ For further details, see: [Connections](../wiki/Connections).
 
 # Emitting signals
 
-Once you have connected some slots to your signals, you can start using the library for your purposes. The 
-activation process of the connected slots, is called signal emission. When you emit a signal, it will iterate
-trough all of the slots connected to it, and fire the attached callable. There are different ways, how you can
-emit your signals. You can either emit your signals normally or in reverse order of connection. You can ignore
-the returned value of your slot activations, or you can collect them for further processing. Either way, the 
-emission process is performed almost similarly by the signal object.
+Once you have connected some slots to your signals, you can start using the library for your initial purposes. The  activation process of the connected slots, is called signal **emission**. When you emit a signal, it will iterate trough all of the slots connected to it, and trigger each attached callable. There are different ways, how you can emit your signals. You can either emit your signals in _order_ or in _reverse-order_ of connection. You can _ignore_ the returned values of slot activations, or you can _collect_ them for further processing. Either way, the emission process is performed almost similarly by the signal object.
 
 ## Normal emission
 
