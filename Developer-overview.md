@@ -102,7 +102,7 @@ If the functor can not be created - due to memory allocation problems - it will 
 Calling `connect()` is exception safe, if an exception is thrown, the signal is guaranteed to return to the state, it was before the call (_strong guarantee_).
 
 ## Creating functors
-Functors are created by calling the appropriate [make_fun()](../wiki/Make_funs), with the identifiers of the callable entity. This factory-function has several templated overloads, from which the implementation will always choose the appropriate version, depending on the provided arguments. Functors have abstract base classes defining the function call operator as pure virtual, which is then implemented by each of the derived classes for different types of callables. The created functors (due to the polymorphic behaviour) are allocated on the heap. If the allocation process fails, the called `make_fun()` returns a `nullptr`. Functors are activated via the function call operator, declared in the appropriate  _functor_base_ class. Created functors must be manually deleted, but deletion is automatically handled in the slots encapsulating them.
+Functors are created by calling the appropriate [make_fun()](../wiki/Make_funs), with the **identifiers** of the callable entity. This factory-function has several templated overloads, from which the implementation will always choose the appropriate version, depending on the provided arguments. Functors have abstract base classes defining the function call operator as pure virtual, which is then implemented by each of the derived classes for different types of callables. The created functors (due to their _polymorphic behaviour_) are allocated on the heap memory. If the allocation process fails, the called `make_fun()` will return a `nullptr`. Functors are activated with the function call operator, declared in the appropriate  _functor_base_ class. Created functors must be manually **deleted**, but it is automatically handled by the library in the slots encapsulating them.
 
 Again, let's make something to create functors from:
 
@@ -141,8 +141,7 @@ If the functor creation was succesful, you can use the returned pointers to acti
 (*functor3)();   // Welcome to Lambdaland!
 ```
 
-As the functors were dynamically allocated on the heap, you must make sure to delete them, and give the
-memory back to the system:
+As the functors were **dynamically allocated**, you must make sure to delete them, and give the memory back to the operating system:
 
 ```c++
 // Dont forget to delete them afterwards!
@@ -154,17 +153,9 @@ delete functor3;
 For further details, see [Functors](../wiki/Functors).
 
 ## Creating slots
-Slots are internal types used in Hydrosig, and are meant to provide a logical layer over the
-functors they encapsulate, and represent an established signal-slot connection. They internally
-store a functor object (trough a pointer to a polymorphic base class). Slots are responsible for
-the lifetime of the encapsulated functor, optionally handling automatic disconnection if necessary,
-and the [blocking](#blocking-mechanisms) mechanism. Slots are also allocated on the heap,
-their lifetime managed by the signal which creates them. Normally slots are unaccessible for user
-code, due to their sensitive nature within the library (object lifetime management, installed callbacks,
-etc.), altough in certain situations you have to manipulate them individually. For this purpose, you can
-use [connection objects](#connection-objects) returned from the signal's `connect()` method.
+Slots are internal types used in Hydrosig, and are meant to form a **logical layer** over the functors they encapsulate, and represent an established signal-slot connection. They internally store a functor object (trough a pointer to a polymorphic base class). Slots are responsible for the _lifetime_ of the encapsulated functor, optionally handling automatic disconnection if necessary, and implementing the [blocking mechanism](#blocking-mechanisms). Slots are also allocated on the heap memory, with their lifetime managed by the signal which creates them. Normally, slots are **hidden** from the application code, due to their sensitive nature within the library (object lifetime management, installed callbacks, etc.), altough in certain situations you may have to manipulate them individually. For this purpose, you can use [connection objects](#connection-objects) returned from the signal's `connect()` method.
 
-Some test function:
+Create a simple test function:
 
 ```c++
 void printNumbers(int a, int b) {
@@ -172,14 +163,14 @@ void printNumbers(int a, int b) {
 }
 ```
 
-Then you can create the slot by providing a pointer to the encapsulated functor:
+Then you can create the slot by _providing a pointer to the functor_ it will encapsulate:
 
 ```c++
 // Creating the slot
 hydrosig::slot_2<void(int,int)> mySlot(hydrosig::make_fun(printNumbers));
 ```
 
-The created slot now can be used as follows:
+The created slot now can be used to operate on the connection:
 
 ```c++
 // Activating the slot
@@ -194,16 +185,9 @@ mySlot.block();
 For further details, see: [Slots](../wiki/Slots).
 
 ## Internal callbacks
-In Hydrosig, the signal-slot mechanism is implemented by using callbacks. This form of inter-object 
-communication is fast (some overhead is necessary, because of the logical layers over the plain
-callback mechanism), but opens up some space for errors. In certain situations, the objects participating
-in a signal-slot connection can be destroyed at an unexpected time, with or without the programmer's notice.
-With one of the participating object's destroyed, the connection can not be maintained anymore. This problem
-could be solved, if the objects would be able to notify the other participants about their destruction. In
-Hydrosig, this kind of automatic notifications are supported. 
+In Hydrosig, the signal-slot mechanism is implemented by using **callbacks**. This form of inter-object communication is fast (some overhead is necessary, because of the logical layers over the plain _callback primitives_), but opens up space for some possible mistakes. In certain situations, the objects participating in a signal-slot connection can get _destroyed unexpectedly_, either with or without the programmer's noticing it. With one of the participating objects destroyed, the connection can not be maintained anymore. This problem could be solved, if the objects would be able to **notify the other participants** about their destruction. In Hydrosig, this kind of automatic notifications are broadly supported. 
 
-This snippet will illustrate when can you encounter problems without automatic disconnection. I'll use some
-of the code written earlier in this section:
+This snippet will illustrate when can you encounter problems without automatic disconnection. I'll use some of the code I have written earlier:
 ```c++
 Human* peter = new Human();
 hydrosig::signal<int()> mySignal;
@@ -218,7 +202,7 @@ mySignal.emit();
 delete peter;
 ```
 
-Nothing wrong here, until you try to emit `mySignal` again:
+Nothing is wrong here, until you try to emit `mySignal` again:
 
 ```c++
 mySignal.emit();
@@ -227,7 +211,7 @@ mySignal.emit();
 // The signal activates it's slot,
 // the slot activates it's functor,
 // then the functor calls...
-// Well the functor references deleted 
+// Well, the functor references deleted 
 // memory, and the application crashes.
 
 // A short line of code would erase the problem, if
@@ -235,13 +219,7 @@ mySignal.emit();
 mySignal.disconnect(peter, Human::howOldAreYou);
 ```
 
-If the signal object is destroyed, it will automatically delete all of it's slots. Deleted slots can optionally 
-notify objects connected to them. In order to be able to receive these notifications from slots, the connected 
-object must be derived from the base class [trackable](../wiki/Trackable). 
-Connections can be terminated the other way around. If your object needs to automatically terminate all signal-slot connection upon destruction, derive it from _trackable_, and the necessary callbacks will be automatically installed. 
-If an object derived from _trackable_ is destroyed, it will first notify the slot it is connected to. Then the slot 
-will delete it's internal functor, and ask the signal to delete it from the slot-list. Signals and slots are derived 
-from _trackable_ themselves.
+If the signal object is destroyed, it will automatically delete all of it's slots. Deleted slots can optionally notify objects connected to them. In order to be able to receive these notifications, the connected object must be _derived from_ the base class [trackable](../wiki/Trackable).  Connections can get terminated the other way around. If your object needs to automatically disconnect from all signals upon destruction, derive it from _trackable_, and all of the necessary callbacks will be automatically installed. If an object derived from _trackable_ is destroyed, it will first notify the slot it is connected to. Then the slot  will delete it's internal functor, and ask the signal to delete it from the slot-list. Signals and slots are derived from _trackable_ themselves.
 
 Let's see how can you fix the `Human` class:
 
@@ -254,7 +232,7 @@ public:
 };
 ```
 
-Then you can use `SmartHuman` as you would think:
+Then you can use `SmartHuman` without worrying about disconnection:
 
 ```c++
 SmartHuman* peter = new SmartHuman();
@@ -270,9 +248,7 @@ delete peter;
 mySignal.emit();
 ```
 
-If you keep in mind to make use of the _trackable_ base class, you mostly don't have to take care of manual 
-disconnection. Otherwise, make sure to always disconnect established connections before either the signal or the
-connected object is destroyed.
+If you keep in mind to make use of the _trackable_ base class, you mostly don't have to take care of manual disconnection. Otherwise, make sure to **always** disconnect established connections before either the signal or the connected object is destroyed.
 
 For further details, see: [Trackable](../wiki/Trackable).
 
