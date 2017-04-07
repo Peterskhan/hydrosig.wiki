@@ -329,7 +329,7 @@ void flameThrower(int number) {
 }
 ```
 
-Connect and the first two functions, and call `emit()` so you can see the order of emission:
+Connect the first two functions, and call `emit()` so you can see the order of emission:
 
 ```c++
 hydrosig::signal<void(int)> mySignal;
