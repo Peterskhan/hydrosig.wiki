@@ -20,14 +20,14 @@
 
 # What is this wiki?
 This is an overview, intended to describe how the Hydrosig library works behind the scenes.
-Each module of the library has a dedicated wiki-page, which explains how these individual
+Each component of the library has a dedicated wiki-page, which explains how these individual
 parts are implemented, showing code samples from the actual source files. This page summarizes 
-how these components work together, to provide the signal-slot mechanism's functionality.
+how these components work together, to implement the signal-slot mechanism.
 
-For further details on each component, see their dedicated wiki pages:
+You can find detailed information about each component on their dedicated pages:
 
 *** _These pages are not yet populated, but I'm working on it._ ***
-- [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
+- [Trackable](../Trackable)
 - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
 - [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
 - [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
