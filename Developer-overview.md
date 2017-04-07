@@ -28,12 +28,12 @@ You can find detailed information about each component on their dedicated pages:
 
 *** _These pages are not yet populated, but I'm working on it._ ***
 - [Trackable](../wiki/Trackable)
-- [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
-- [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
-- [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
-- [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals)
-- [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections)
-- [Wrappers](https://github.com/Peterskhan/hydrosig/wiki/Wrappers)
+- [Functors](../wiki/Functors)
+- [Make_funs](../wiki/Make_funs)
+- [Slots](../wiki/Slots)
+- [Signals](../wiki/Signals)
+- [Connections](../wiki/Connections)
+- [Wrappers](../wiki/Wrappers)
 
 ***
 
@@ -118,7 +118,7 @@ signal will be in the state it was before the call (strong guarantee).
 
 ## Creating functors
 Functors are created by calling the appropriate 
-[make_fun()](https://github.com/Peterskhan/hydrosig/wiki/Make_funs) function. This function has 
+[make_fun()](../wiki/Make_funs) function. This function has 
 several templated overloads, the implementation always will choose the appropriate version, depending
 on the provided arguments. Functors for callables of each different argument counts have abstract
 base classes defining the function call operator as pure virtual. It is then implemented in each
@@ -175,7 +175,7 @@ delete functor2;
 delete functor3;
 ```
 
-For further details, see [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors).
+For further details, see [Functors](../wiki/Functors).
 
 ## Creating slots
 Slots are internal types used in Hydrosig, and are meant to provide a logical layer over the
@@ -215,7 +215,7 @@ mySlot.block();
 // etc.
 ```
 
-For further details, see: [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots).
+For further details, see: [Slots](../wiki/Slots).
 
 ## Internal callbacks
 In Hydrosig, the signal-slot mechanism is implemented by using callbacks. This form of inter-object 
@@ -261,7 +261,7 @@ mySignal.disconnect(peter, Human::howOldAreYou);
 
 If the signal object is destroyed, it will automatically delete all of it's slots. Deleted slots can optionally 
 notify objects connected to them. In order to be able to receive these notifications from slots, the connected 
-object must be derived from the base class [trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable). 
+object must be derived from the base class [trackable](../wiki/Trackable). 
 Connections can be terminated the other way around. If your object needs to automatically terminate all signal-slot connection upon destruction, derive it from _trackable_, and the necessary callbacks will be automatically installed. 
 If an object derived from _trackable_ is destroyed, it will first notify the slot it is connected to. Then the slot 
 will delete it's internal functor, and ask the signal to delete it from the slot-list. Signals and slots are derived 
@@ -298,7 +298,7 @@ If you keep in mind to make use of the _trackable_ base class, you mostly don't 
 disconnection. Otherwise, make sure to always disconnect established connections before either the signal or the
 connected object is destroyed.
 
-For further details, see: [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable).
+For further details, see: [Trackable](../wiki/Trackable).
 
 ## Connection objects
  
@@ -323,7 +323,7 @@ mySignal.emit();
 ```
 
 When you call a signal's `connect()` method, if the connection is succesfully established (no exceptions are thrown),
-you can use the returned [connection object](https://github.com/Peterskhan/hydrosig/wiki/Connections). Connection
+you can use the returned [connection object](../wiki/Connections). Connection
 objects are handles to the internal slot that is created within the signal. Using this wrapper class around slots
 is necessary, as slots are sensitive internal components within the library, and are dynamically allocated. If someone
 could accidentally delete them, or modify them it could cause the whole application the crash or malfunction. The
@@ -351,7 +351,7 @@ mySignal.disconnect(bad);
 mySignal.emit();
 ```
 
-For further details, see: [Connections](https://github.com/Peterskhan/hydrosig/wiki/Connections).
+For further details, see: [Connections](../wiki/Connections).
 
 ***
 
@@ -478,14 +478,14 @@ for(auto it = results.begin(); it != results.end(); i++) {
 ```
 
 The returned values of slot activations are collected by storing them in a list. Depending on your build 
-[configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration), either an std::list or a HList is returned,
+[configuration](../wiki/Configuration), either an std::list or a HList is returned,
 containing the collected values. Because of this type of collection, there are some limitations and prerequisites on the
 types that can be collected. The type of the collected values must be either Copy-constructible or Move-constructible.
 Sometimes you can work around this limitation by not using the values themselves but pointers to them (which are always
 copy- and move-constructible as primitive data-types), but you may need to modify your functions or use custom wrappers.
 Most importantly, the return type of the slots must not be void, as in this case there would be no sense of collecting. If either of this two conditions are not met, it will cause a compile-time error. 
 
-For further details, see: [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
+For further details, see: [Signals](../wiki/Signals).
 
 ***
 
@@ -567,7 +567,7 @@ for(auto it = results.begin(); it != results.end(); it++) {
 // There should be no output, as the list is empty
 ```
 
-For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
+For further details, see [Signals](../wiki/Signals).
 
 ## Blocking slots
 
@@ -613,7 +613,7 @@ secondConnection.block();
 mySignal.emit()   // Output: The first one
 ```
 
-For further details, see [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots).
+For further details, see [Slots](../wiki/Slots).
 
 ***
 
@@ -622,7 +622,7 @@ For further details, see [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slo
 As signal-slot connections can be established, they can also be terminated. Terminating a connection between a signal
 and a slot is called _disconnection_. Connections may be necessary to terminate for various reasons, for example when
 either the signal or the connected object gets destroyed. If that happens, the connection must be terminated to avoid
-application crash on the next signal emission. Deriving your objects from [trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable) can solve this problem, but you may still want to disconnect
+application crash on the next signal emission. Deriving your objects from [trackable](../wiki/Trackable) can solve this problem, but you may still want to disconnect
 objects before their own destruction. Disconnecting is performed by using the signal's interface, which is implemented
 as numerous templated overloads for the `disconnect()` method. There are two ways you can choose for disconnection, 
 they are both discussed below.
@@ -630,7 +630,7 @@ they are both discussed below.
 ## Using connecting signature
 
 It feels natural to use similar syntax for disconnecting as you do for connecting. For normal functions and member methods, you can get along using this way. In Hydrosig, connections are maintained by using callbacks. For the
-two types of callables mentioned, ordinary function pointers are being used. When you call `disconnect()`, the signal iterates trough it's internal slot-list, and checks whether the current slot refers to the function you want to disconnect, by comparing functors to it, trough the provided interface. Comparing the same kind of functors is trivial, but the langauge does not allow programmers to compare pointers to **regular** functions, with pointers to **member** methods. Similar problem arises when the signal needs to compare with a slot, containing a functor for an object-type callable (like a lambda-expression or an std::function). Functor types are implemented in a way, that they can be compared with functors referring to the same type of callables. The limitations are bypassed, by creating a temporary functor from the callable signature you provide to `disconnect()`, and trying to cast it to the type of the currently examined slot's functor. If the conversion succeeds, the functors can be compared normally. If it fails, the functors can not refer to the same callable, and the iteration continues. Upon the first match, callbacks to the signal are removed from the slot to avoid circular calls (see [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)), it is deleted by the signal and removed from the internal slot-list. It is important to note, that upon calling `disconnect()`, only one of the established connections for the same callable is removed, if you have multiple slots referencing it, you must disconnect multiple times.
+two types of callables mentioned, ordinary function pointers are being used. When you call `disconnect()`, the signal iterates trough it's internal slot-list, and checks whether the current slot refers to the function you want to disconnect, by comparing functors to it, trough the provided interface. Comparing the same kind of functors is trivial, but the langauge does not allow programmers to compare pointers to **regular** functions, with pointers to **member** methods. Similar problem arises when the signal needs to compare with a slot, containing a functor for an object-type callable (like a lambda-expression or an std::function). Functor types are implemented in a way, that they can be compared with functors referring to the same type of callables. The limitations are bypassed, by creating a temporary functor from the callable signature you provide to `disconnect()`, and trying to cast it to the type of the currently examined slot's functor. If the conversion succeeds, the functors can be compared normally. If it fails, the functors can not refer to the same callable, and the iteration continues. Upon the first match, callbacks to the signal are removed from the slot to avoid circular calls (see [Slots](../wiki/Slots)), it is deleted by the signal and removed from the internal slot-list. It is important to note, that upon calling `disconnect()`, only one of the established connections for the same callable is removed, if you have multiple slots referencing it, you must disconnect multiple times.
 
 This example shows, how easily you can disconnect a slot using the same syntax you used for connecting.
 Our test function is as complex as usual:
@@ -668,7 +668,7 @@ method name, scoped with the name of the class, like:
 mySignal.disconnect(&object, MyClass::fancyFunction);
 ```
 
-For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
+For further details, see [Signals](../wiki/Signals).
 
 ## Using connection objects
 
@@ -700,4 +700,4 @@ mySignal.disconnect(bello);
 mySignal.emit();    // *** No output ***
 ```
 
-For further details, see [Signals](https://github.com/Peterskhan/hydrosig/wiki/Signals).
+For further details, see [Signals](../wiki/Signals).
