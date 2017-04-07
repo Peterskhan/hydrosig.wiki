@@ -27,7 +27,7 @@ how these components work together, to implement the signal-slot mechanism.
 You can find detailed information about each component on their dedicated pages:
 
 *** _These pages are not yet populated, but I'm working on it._ ***
-- [Trackable](../Trackable)
+- [Trackable](../wiki/Trackable)
 - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
 - [Make_funs](https://github.com/Peterskhan/hydrosig/wiki/Make_funs)
 - [Slots](https://github.com/Peterskhan/hydrosig/wiki/Slots)
