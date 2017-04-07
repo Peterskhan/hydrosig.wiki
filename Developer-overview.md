@@ -44,11 +44,11 @@ These signal objects maintain established connections between different objects 
 entities, implementing **inter-object communication**. 
 The connecting sequence can be broken into five main steps:
 
-> 1. The signal's **connect()** method is called
-> 2. A **functor** is created, providing a handle to the callable
-> 3. A **slot** is created to act as a logical layer over the functor
-> 4. Internal **callbacks** are installed on the participating objects
-> 5. A **connection** is returned, providing a handle to the created slot 
+1. The signal's **connect()** method is called
+2. A **functor** is created, providing a handle to the callable
+3. A **slot** is created to act as a logical layer over the functor
+4. Internal **callbacks** are installed on the participating objects
+5. A **connection** is returned, providing a handle to the created slot 
 
 In the next few sections, we'll discuss all of these steps in some detail.
 
@@ -102,11 +102,7 @@ If the functor can not be created - due to memory allocation problems - it will 
 Calling `connect()` is exception safe, if an exception is thrown, the signal is guaranteed to return to the state, it was before the call (_strong guarantee_).
 
 ## Creating functors
-Functors are created by calling the appropriate [make_fun()](../wiki/Make_funs), with the identifiers of the callable entity. This factory-function has several templated overloads, from which the implementation will always choose the appropriate version, depending on the provided arguments. Functors for callables for different count of argument, have abstract base classes defining the function call operator as pure virtual, which is then implemented by each of the derived classes for different types of callables with the same argument count. The created
-functors (due to the polymorphic behaviour) are allocated on the heap. If the allocation process
-fails, the called `make_fun()` returns a `nullptr`. Functors are activated via the function call
-operator, declared in the appropriate _functor_base_ class. Created functors must be manually
-deleted, but deletion is automatically handled in the slots encapsulating them.
+Functors are created by calling the appropriate [make_fun()](../wiki/Make_funs), with the identifiers of the callable entity. This factory-function has several templated overloads, from which the implementation will always choose the appropriate version, depending on the provided arguments. Functors have abstract base classes defining the function call operator as pure virtual, which is then implemented by each of the derived classes for different types of callables. The created functors (due to the polymorphic behaviour) are allocated on the heap. If the allocation process fails, the called `make_fun()` returns a `nullptr`. Functors are activated via the function call operator, declared in the appropriate  _functor_base_ class. Created functors must be manually deleted, but deletion is automatically handled in the slots encapsulating them.
 
 Again, let's make something to create functors from:
 
