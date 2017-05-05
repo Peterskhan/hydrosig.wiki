@@ -1,7 +1,7 @@
 # Home
 - [Home](https://github.com/Peterskhan/hydrosig/wiki/Home)
 
-## Installation & Configuration
+## Setting up
 - [Getting the sources]()
 - [Configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration)
 
