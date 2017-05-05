@@ -1,22 +1,22 @@
 - [Home](https://github.com/Peterskhan/hydrosig/wiki/Home)
 
-Installation & Configuration
+# Installation & Configuration
 - [Getting the sources]()
 - [Configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration)
 
-Getting started
+# Getting started
 - [Introduction]()
 - [Hello World]()
 - [Tutorials]()
 - [Examples]()
 
-Resources
-- [Component overview]
+# Resources:
+- [Component overview]()
 - [API Reference]()
 - [Contribution]()
 - [License]()
 
-Comparisons
-    - [boost::signals2]()
-    - [libsigc++]()
-    - [Qt]()
+# Comparisons:
+- [boost::signals2]()
+- [libsigc++]()
+- [Qt]()
