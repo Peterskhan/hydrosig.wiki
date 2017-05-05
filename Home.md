@@ -15,6 +15,7 @@
 ## Resources
 - Component overview
 - API Reference
+- Contribution
 
 ## Comparisons
 - boost::signals2
