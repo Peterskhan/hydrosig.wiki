@@ -2,8 +2,8 @@
 - [Home](https://github.com/Peterskhan/hydrosig/wiki/Home)
 
 ## Setting up
-- [Getting the sources]()
-- [Configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration)
+- [Getting the sources](/wiki/Gettingthesources)
+- [Configuration]()
 
 ## Getting started
 - [Introduction]()
