@@ -20,7 +20,7 @@ This section helps you to get started with Hydrosig. On the Introduction page, y
 - [Examples]()
 
 ## Resources
-In this section, you can find detailed information about each component of the library, and find answers for questions about contribution and licensing. In the Component overview, you can get familiar in each library element in detail, including their internal working methods. On the API Reference page, you can find the detailed documentation of each library function. On the Contribution page you can get some information if you want to contribute to Hydrosig, while the License page covers questions about the licensing of the library.
+In this section, you can find detailed information about each component of the library, and find answers for questions about contribution and licensing. In the Component overview, you can get familiar with each library element in detail, including their internal working methods. On the API Reference page, you can find the detailed documentation of each library function. On the Contribution page you can get some information if you want to contribute to Hydrosig, while the License page covers questions about the licensing of the library.
 
 - [Component overview]()
 - [API Reference]()
