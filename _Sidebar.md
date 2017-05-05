@@ -1,6 +1,30 @@
 - [Home](https://github.com/Peterskhan/hydrosig/wiki/Home)
-- [Getting Started](https://github.com/Peterskhan/hydrosig/wiki/Getting-started)
+
+Installation & Configuration
+- [Getting the sources]()
 - [Configuration](https://github.com/Peterskhan/hydrosig/wiki/Configuration)
+
+Getting started
+- [Introduction]()
+- [Hello World]()
+- [Tutorials]()
+- [Examples]()
+
+Resources
+- [Component overview]
+- [API Reference]()
+- [Contribution]()
+- [License]()
+
+Comparisons
+- [boost::signals2]()
+- [libsigc++]()
+- [Qt]()
+
+
+
+- [Getting Started](https://github.com/Peterskhan/hydrosig/wiki/Getting-started)
+
 - [Developer overview](https://github.com/Peterskhan/hydrosig/wiki/Developer-overview)
     - [Trackable](https://github.com/Peterskhan/hydrosig/wiki/Trackable)
     - [Functors](https://github.com/Peterskhan/hydrosig/wiki/Functors)
