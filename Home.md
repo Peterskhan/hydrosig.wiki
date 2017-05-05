@@ -6,7 +6,7 @@
 Hydrosig is written in pure C++, and does not depend on any third-party libraries. All you need to have is a standard compliant C++ compiler, which supports the features provided by C++11 (memory-management, move-semantics, multithreading, etc). For integrability with the Hydrogen framework, the library can be configured to use Hydrogen data-types, but this is optional and not enabled by default. For further details about configuring Hydrosig, see the Configuration page below. As the library does not depend on any platform specific code, it should be compatible with either Windows, Linux or OSX. The code is tested with the following compilers:
 - MinGW Windows 64 bit (Memory leakage occurs when multithreading is enabled)
 
-## Installation & Configuration
+## Setting up
 To use Hydrosig you first need to get the source code. The library is header only, and does not depend on any runtime DLLs. Once you got the sources, you can start installing and using the library. The installation of Hydrosig is an easy process, in most cases just requires you to include the necessary header files. In other situations, you may need to make some configurations by modifying some of the macros used by the library. See the links for further information.
 - [Getting the sources]()
 - [Configuration]()
