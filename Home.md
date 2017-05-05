@@ -28,7 +28,7 @@ In this section, you can find detailed information about each component of the l
 - [License]()
 
 ## Comparisons
-This section 
+This section contains comparisons between Hydrosig and other popular implementations of the signal-slot mechanism. The comparisons mention feature differences, advantages and disadvantages between the implementations, as well as compatibility considerations.
 
 - [boost::signals2]()
 - [libsigc++]()
