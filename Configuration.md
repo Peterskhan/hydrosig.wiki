@@ -30,3 +30,11 @@ Make sure to have all the affected component's Hydrogen sources are available fo
 
 _Note: Hydrogen is currently in very early development, this option is present for forward compatibility._
 
+## Using custom data-types
+Aside from the default and the Hydrogen data types, you can use your custom classes in Hydrosig. The following list shows what data-types you can customize individually: 
+- Lists
+- Shared, Unique and Weak smart pointers
+- Mutexes
+- Lock-guards
+
+To modify these components for using your custom types, change the proper entry at the top of _macros.h_ in the _"src"_ folder. Be aware that your data-types should at least minimally by compliant to the standard, as such behaviour is expected and built upon in the library. As for lock-guards, you have to modify the thread synchronisation macros mentioned above. Warning: make sure to keep the _"this->m_mutex"_ syntax, or you will get compilation errors caused by internal template inheritance.
