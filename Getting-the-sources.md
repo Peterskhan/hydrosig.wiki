@@ -1,10 +1,10 @@
 To start using Hydrosig, you first need to get the source code of the library. You can download the sources either by using Github, Git Bash, or the direct links below. After you have the sources, you need to proceed to the installation phase, which is also discussed below.
 
 ## Using Github
-To download the source code with Github, navigate to the [main page](https://github.com/Peterskhan/hydrosig). At the upper right hand corner, click the green _"Clone or download"_ button to bring down the menu. You have the options to clone the repository or download the contents in a compressed (.zip) file. If you want to clone to your Github Desktop client, click the _"Open in Github Desktop"_ button. If you want to download only the compressed files, click the _"Download ZIP"_ button.
+To download the source code with Github, navigate to the [main page](https://github.com/Peterskhan/hydrosig). At the upper right hand corner, click the green _"Clone or download"_ button to bring down the menu. You have the options to clone the repository or download the contents in a compressed (.zip) file. If you want to clone to your Github Desktop client, click the _"Open in Github Desktop"_ button. If you want to download only the compressed files, click the _"Download ZIP"_ button. These options will download the master branch.
 
 ## Using Git Bash
-If you prefer using Git Bash, you can clone the repository to your computer using it's terminal. Firstly, open up the bash prompt, navigate to the directory where you want to clone Hydrosig and create an empty repository by using _git init_. Then you can simply clone the repository with _git clone_. If you do everything right, the prompt should look something like this:
+If you prefer using Git Bash, you can clone the repository's master branch to your computer using it's terminal. Firstly, open up the bash prompt, navigate to the directory where you want to clone Hydrosig and create an empty repository by using _git init_. Then you can simply clone the repository with _git clone_. If you do everything right, the prompt should look something like this:
 ```
 Gyulai Péter@peter-PC MINGW64 /d/test
 $ git init
@@ -22,7 +22,7 @@ Checking connectivity... done.
 ```
 
 ## Direct links
-You can download the branch containing latest release, or the branch that is under active development phase, in a ZIP archive format using the direct links below:
+You can download latest release, or the master branch which is under active development, in a ZIP archive format using the direct links below:
 
 - [Download the latest release (v2.0-pre)](https://github.com/Peterskhan/hydrosig/archive/v2.0.zip)
 - [Download the development branch](https://github.com/Peterskhan/hydrosig/archive/master.zip)
