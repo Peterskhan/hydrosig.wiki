@@ -24,9 +24,8 @@ Checking connectivity... done.
 ## Direct links
 You can download the branch containing latest release, or the branch that is under active development phase, in a ZIP archive format using the direct links below:
 
-_(Note that at this point, only the master branch exists, release branch will be created when I get more familiar with git branches. The release link currently does not work, but the development branch also contains the stable code intended to be released)_
-- [Download the latest release](https://github.com/Peterskhan/hydrosig/archive/release.zip)
-- [Download the developement branch](https://github.com/Peterskhan/hydrosig/archive/master.zip)
+- [Download the latest release (v2.0-pre)](https://github.com/Peterskhan/hydrosig/archive/v2.0.zip)
+- [Download the development branch](https://github.com/Peterskhan/hydrosig/archive/master.zip)
 
 ## Installation
 Installing Hydrosig is a very easy process, all you need to do, is to include _hydrosig.h_ into your application. Altough it is not absolutely necessary, you can move or copy the downloaded files next to your application's sources, to keep everything organized. Assuming that Hydrosig files are located in the "/deps" directory, next to your application's sources, you can simply type in the following to use the library:
