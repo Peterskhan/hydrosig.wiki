@@ -18,6 +18,6 @@
 - [License](License)
 
 ## Comparisons:
-- [boost::signals2](https://github.com/Peterskhan/hydrosig/wiki/Comparison-with-boost::signals2
-- [libsigc++](libsigc++)
+- [Boost](Boost)
+- [libsigc](libsigc)
 - [Qt](Qt)
