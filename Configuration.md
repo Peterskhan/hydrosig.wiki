@@ -37,4 +37,6 @@ Aside from the default and the Hydrogen data types, you can use your custom clas
 - Mutexes
 - Lock-guards
 
-To modify these components for using your custom types, change the proper entry at the top of _macros.h_ in the _"src"_ folder. Be aware that your data-types should at least minimally by compliant to the standard, as such behaviour is expected and built upon in the library. As for lock-guards, you have to modify the thread synchronisation macros mentioned above. Warning: make sure to keep the _"this->m_mutex"_ syntax, or you will get compilation errors caused by internal template inheritance.
+To modify these components for using your custom types, change the proper entry at the top of _macros.h_ in the _"src"_ folder. Be aware that your data-types should at least minimally be compliant to the standard, as such behaviour is expected and built upon in the library. 
+
+As for lock-guards, you have to modify the thread synchronisation macros mentioned above. Warning: make sure to keep the _"this->m_mutex"_ syntax, or you will get compilation errors caused by internal template inheritance.
