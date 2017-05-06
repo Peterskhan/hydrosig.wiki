@@ -32,4 +32,4 @@ Installing Hydrosig is a very easy process, all you need to do, is to include _h
 ```c++
 #include "deps/hydrosig.h"
 ```
-Otherwise, you have to specify either the full or the relative path to Hydrosig files for your compiler.
+Otherwise, you have to specify either the full or the relative path to Hydrosig files for your compiler. If you want to change the default configuration of the library, see the [Configuration](Configuration) page.
