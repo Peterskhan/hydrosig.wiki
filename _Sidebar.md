@@ -7,17 +7,17 @@
 
 ## Getting started
 - [Introduction](Introduction)
-- [Hello World](Hello World)
+- [Hello World](Hello-World)
 - [Tutorials](Tutorials)
 - [Examples](Examples)
 
 ## Resources:
-- [Component overview](Component overview)
-- [API Reference](API Reference)
+- [Component overview](Component-overview)
+- [API Reference](API-Reference)
 - [Contribution](Contribution)
 - [License](License)
 
 ## Comparisons:
-- [boost::signals2](boost::signals2)
+- [boost::signals2](boost-signals2)
 - [libsigc++](libsigc++)
 - [Qt](Qt)
