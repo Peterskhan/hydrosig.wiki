@@ -26,5 +26,7 @@ As a standalone library, Hydrosig does not depend on any third party libraries, 
 - Opening the file: _config.h_
 - Uncommenting the macro: HYDROSIG_HYDROGEN_AVAILABLE
 
-Make sure to have all the affected component's Hydrogen sources are available for your compiler, otherwise you will get compile errors. _Note: Hydrogen is currently in very early development, this option is present for forward compatibility._
+Make sure to have all the affected component's Hydrogen sources are available for your compiler, otherwise you will get compile errors. 
+
+_Note: Hydrogen is currently in very early development, this option is present for forward compatibility._
 
