@@ -1,4 +1,4 @@
-Hydrosig is licensed under the [MIT License](https://opensource.org/licenses/MIT) as an open-source project. This patent allows really flexible usage of the library in any kind of project, be it open-source/closed or free/commercial. A general description quoted from Wikipedia:
+Hydrosig is licensed under the [MIT License](https://opensource.org/licenses/MIT) (Expat) as an open-source project. This license allows really flexible usage of the library in any kind of project, be it open-source/closed or free/commercial. A general description quoted from Wikipedia:
 
 > The MIT License is a permissive free software license originating at the Massachusetts Institute of Technology (MIT). 
 > As a permissive license, it puts only very limited restriction on reuse and has, therefore, an excellent license 
@@ -32,3 +32,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. 
 ```
+
+License compatibility is a complicated topic, before licensing your own project under other than the MIT License, you should check the compatibility of MIT and that specific license. In general, open-source licenses are flexible in that perspective, and the author of Hydrosig highly encourages you make open-source software. A really good and exhaustive article about choosing an open-source license can be here: [The Legal Side of Open-Source](https://opensource.guide/legal/#which-open-source-license-is-appropriate-for-my-project)
+
