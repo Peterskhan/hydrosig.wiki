@@ -33,5 +33,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. 
 ```
 
+## Licensing your own project
 License compatibility is a complicated topic, before licensing your own project under other than the MIT License, you should check the compatibility of MIT and that specific license. In general, open-source licenses are flexible in that perspective, and the author of Hydrosig highly encourages you make open-source software. A really good and exhaustive article about choosing an open-source license can be found here: [The Legal Side of Open-Source](https://opensource.guide/legal/#which-open-source-license-is-appropriate-for-my-project)
+
+Another website can also help you choosing a license: [choosealicense.com](https://choosealicense.com)
+
+_Note: This is not a legal advice._
 
