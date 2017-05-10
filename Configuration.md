@@ -18,7 +18,7 @@ The Hydrosig library can be used in multithreaded environments, as the library s
 - Open the file: _config.h_
 - Comment out the macro: HYDROSIG_SYNCHRONISE_THREADS
 
-Disabling thread synchronisation in single threaded environments does not harm anything, but make sure to use the syncrhonisation option if you are planning to support multiple threads.
+Disabling thread synchronisation in single threaded environments does not harm anything, but make sure to use the synchronisation option if you are planning to support multiple threads.
 
 ## Toggle Hydrogen data-types
 As a standalone library, Hydrosig does not depend on any third party libraries, so you can use it without having any dependencies. In this case, the library will internally use data-types provided by the C++11 standard. Otherwise, you can use Hydrosig with data-types provided by the Hydrogen framework, of which Hydrosig is a submodule. The affected data-types are container types, thread synchronisation classes, and smart memory managing pointers. Hydrogen data-types are disabled by default, if you have the sources of Hydrogen, you can turn on their usage by:
@@ -26,18 +26,16 @@ As a standalone library, Hydrosig does not depend on any third party libraries, 
 - Opening the file: _config.h_
 - Uncommenting the macro: HYDROSIG_HYDROGEN_AVAILABLE
 
-Make sure to have all the affected component's Hydrogen sources are available for your compiler, otherwise you will get compile errors. 
+Make sure to have all the affected component's Hydrogen sources are available for your compiler, otherwise you will get compilation errors. 
 
 _Note: Hydrogen is currently in very early development, this option is present for forward compatibility._
 
 ## Using custom data-types
-Aside from the default and the Hydrogen data types, you can use your custom classes in Hydrosig. The following list shows what data-types you can customize individually: 
+Aside from the default and the Hydrogen data types, you can use your custom types in Hydrosig. The following list shows what data-types you can customize individually: 
 - Lists
 - Shared, Unique and Weak smart pointers
 - Mutexes
 - Lock-guards
 
-To modify these components for using your custom types, change the proper entry at the top of _macros.h_ in the _"src"_ folder. Be aware that your data-types should at least minimally be compliant to the standard, as such behaviour is expected and built upon in the library. 
+To modify these components for using your custom types, change the according line of _"config.h"_ in the _"src"_ folder. Be aware that your data-types should at least minimally be compliant to the standard, as such behaviour is expected and built upon in the library. In this case, you must disable Hydrogen data-types.
 
-As for lock-guards, you have to modify the thread synchronisation macros mentioned above. 
-**Warning:** make sure to keep the _"this->m_mutex"_ syntax, or you will get compilation errors caused by internal template inheritance.
