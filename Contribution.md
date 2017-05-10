@@ -7,6 +7,6 @@ Issues are used to track todos, bugs, feature requests, and more. As issues are 
 
 At the top right corner, click the _New Issue_ button. Here you can give your issue a title and in the comment section, you can provide a detailed description. At the right side, you can also add assignees, labels, projects and milestones associated with your issue. These features allow you to finely categorize what kind of issue you are creating. When you're done editing, click the _Submit new issue_ button.
 
-Congratulations, you have created an issue! You can track the status of your newly submitted issue at the Issues page, as other people make comments or reactions to it.
+Congratulations, you have created an issue! You can track the status of your newly submitted issue at the Issues page, as other people make comments or reactions to it. Make sure to check out this excellent [official Github tutorial](https://guides.github.com/features/issues) about Issues.
 
 ## Pull-requests
