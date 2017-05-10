@@ -27,3 +27,8 @@ When you feel that your changes are ready to be contributed, go to the main page
 If you want to know more about forking repositories, and creating pull requests, you should read the official Github articles:
 - [Forking repositories](https://help.github.com/articles/fork-a-repo)
 - [Creating pull requests](https://help.github.com/articles/creating-a-pull-request-from-a-fork)
+
+## Contact
+If you want to share your opinions personally with the author, you can send an email:
+
+peterskhan1997@gmail.com
