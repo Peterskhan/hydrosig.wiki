@@ -29,6 +29,6 @@ If you want to know more about forking repositories, and creating pull requests,
 - [Creating pull requests](https://help.github.com/articles/creating-a-pull-request-from-a-fork)
 
 ## Contact
-If you want to share your opinions personally with the author, you can send an email:
+If you want to share your opinions personally with the author, you can [send an e-mail](peterskhan1997@gmail.com).
+Please indicate, that you're writing about Hydrosig by prefixing the e-mail's subject with [HYDROSIG].
 
-peterskhan1997@gmail.com
