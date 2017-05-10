@@ -25,7 +25,8 @@ This covers the conceptual background of what the Hydrosig library implements. T
 - [Hello World](Hello-world)
 - [Tutorials](Tutorials)
 - [Examples](Examples)
-As these concepts are not written in stone, and the actual implementation differs from library to library, it is hard to talk about it in much more detail. If you want to read more about signals and slots, and some similar programming patterns check these out:
+
+As these concepts are not written in stone, and the actual implementation differs from library to library, it is hard to talk about it in much more detail. If you want to read more about signals and slots, and other similar programming patterns check out these articles:
 - [Signals and slots](https://en.wikipedia.org/wiki/Signals_and_slots)
 - [Observer pattern](https://en.wikipedia.org/wiki/Observer_pattern)
 - [Signal programming](https://en.wikipedia.org/wiki/Signal_programming)
