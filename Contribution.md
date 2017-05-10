@@ -30,5 +30,5 @@ If you want to know more about forking repositories, and creating pull requests,
 
 ## Contact
 If you want to share your opinions personally with the author, you can [send an e-mail](mailto:peterskhan1997@gmail.com).
-Please indicate, that you're writing about Hydrosig by prefixing the e-mail's subject with the tag: [HYDROSIG]
+Please indicate, that you're writing about Hydrosig by prefixing the e-mail's subject with the **[HYDROSIG]** tag.
 
