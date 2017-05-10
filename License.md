@@ -38,5 +38,5 @@ License compatibility is a complicated topic, before licensing your own project 
 
 Another website can also help you choosing a license: [choosealicense.com](https://choosealicense.com)
 
-_Note: This is not a legal advice._
+_Note: This is not legal advice._
 
