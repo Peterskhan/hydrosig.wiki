@@ -8,5 +8,16 @@ In signal-slot systems the objects are communicating by using signals. If the oc
 
 A connection between a signal and it's slots is a one-to-many relationship. Note, that a callable entity (function or invokable object) can be used with as many signals as you wish. Activation of a signal is called _emission_. When you emit a signal, all of the connected slots are invoked in the sequential order of connection. Signals can invoke slots which are expecting parameters, you can supply the signal with the required arguments, and it will forward it to all of the slots when it invokes them.
 
+> Note:
+> The exact definition of signals and slots differ from one implementation to another. In the context of the Hydrosig 
+> library, a signal is an object, which manages it's slots; while a slot is another object, which holds some kind of 
+> reference to the invokable entity it represents.
+
+## Connections
+Connections between signals and callable entities can be established _(connecting)_, terminated _(disconnecting)_, temporarily suspended _(blocking)_. The signal can be activated _(emission)_, which will activate all of the connected slots, which are not otherwise blocked. In the emission process, the signal supplies the necessary arguments to the slots by forwarding them what the caller provides to it. Notably, the type of the provided arguments can be checked at compile-time, so the compiler can help detecting type mismatches, which means that the implementation is type-safe.
+
+In Hydrosig, signal-slot connections are automatically managed in terms of object lifetime - connections are terminated automatically when one of it's participants are destroyed. The library provides classes for manual connection management, in case the programmer want to manage individual connections. These management operations, thus can be applied globally at the signal-level (all slots are affected) or at the slot-level.
+
+Note, that establishing signal-slot connections between objects do not hardly affect the object itself. This means, that these connections are independent from each other. You can connect as many callables to the same signal, and you can connect as many signals to the same callable as you want. You can even chain signal emissions together, by connecting a signal to another signal, creating a hierarchical order of slot invocations. Signals can either be standalone objects, or (more commonly) be a member of an object. Callable entities are also not necessary to be objects, they can be regular functions too.
 
 
