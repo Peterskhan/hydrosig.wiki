@@ -22,14 +22,13 @@ Checking connectivity... done.
 ```
 
 ## Direct links
-You can download latest release, or the master branch which is under active development, in a ZIP archive format using the direct links below:
-
-- [Download the latest release (v2.0-pre)](https://github.com/Peterskhan/hydrosig/archive/v2.0.zip)
-- [Download the development branch](https://github.com/Peterskhan/hydrosig/archive/master.zip)
+You can download latest release using these direct links. Alternatively, check out the release tab on the main page.
+- [Latest release: 2.1.0 (ZIP)](https://github.com/Peterskhan/hydrosig/archive/v2.1.0.zip)
+- [Latest release: 2.1.0 (TAR.GZ)](https://github.com/Peterskhan/hydrosig/archive/v2.1.0.tar.gz)
 
 ## Installation
-Installing Hydrosig is a very easy process, all you need to do, is to include _hydrosig.h_ into your application. Altough it is not absolutely necessary, you can move or copy the downloaded files next to your application's sources, to keep everything organized. Assuming that Hydrosig files are located in the "/deps" directory, next to your application's sources, you can simply type in the following to use the library:
+Installing Hydrosig is a very easy process, all you need to do, is to include _hydrosig.h_ into your application. Altough it is not absolutely necessary, you can move or copy the downloaded files next to your application's sources, to keep everything organized. Assuming that Hydrosig files are located in the "/dependencies" directory, next to your application's sources, you can simply type in the following, to use the library:
 ```c++
-#include "deps/hydrosig.h"
+#include "dependencies/hydrosig/src/hydrosig.h"
 ```
 Otherwise, you have to specify either the full or the relative path to Hydrosig files for your compiler. If you want to change the default configuration of the library, see the [Configuration](Configuration) page.
