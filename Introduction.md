@@ -20,8 +20,13 @@ In Hydrosig, signal-slot connections are automatically managed in terms of objec
 
 Note, that establishing signal-slot connections between objects do not hardly affect the object itself. This means, that these connections are independent from each other. You can connect as many callables to the same signal, and you can connect as many signals to the same callable as you want. You can even chain signal emissions together, by connecting a signal to another signal, creating a hierarchical order of slot invocations. Signals can either be standalone objects, or (more commonly) be a member of an object. Callable entities are also not necessary to be objects, they can be regular functions too.
 
-## Realizing the concept
+## Read more
 This covers the conceptual background of what the Hydrosig library implements. To apply this knowledge in practice, and get started using the Hydrosig, check out the following pages:
 - [Hello World](Hello-world)
 - [Tutorials](Tutorials)
 - [Examples](Examples)
+As these concepts are not written in stone, and the actual implementation differs from library to library, it is hard to talk about it in much more detail. If you want to read more about signals and slots, and some similar programming patterns check these out:
+- [Signals and slots](https://en.wikipedia.org/wiki/Signals_and_slots)
+- [Observer pattern](https://en.wikipedia.org/wiki/Observer_pattern)
+- [Signal programming](https://en.wikipedia.org/wiki/Signal_programming)
+- [Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming)
