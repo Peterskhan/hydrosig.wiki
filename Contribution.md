@@ -22,7 +22,7 @@ git fetch upstream
 git checkout master
 git merge upstream/master
 ```
-When you feel that your changes are ready to be contributed, go to the main page of the original Hydrosig repository, on the top of the page click at the [Pull requests](https://github.com/Peterskhan/hydrosig/pulls) tab. At the upper right corner click the _"New pull request"_ button. There, you need use the _"compare across forks"_ option, select the appropriate branch of your forked repository and the master branch of the original. When you're finished, click the _"Create pull request"_ button, and you're done. When your work is checked out and accepted, the changes will be merged into the original project.
+When you feel that your changes are ready to be contributed, commit and push your work to your own Github repository, then go to the main page of Hydrosig. on the top of the page click at the [Pull requests](https://github.com/Peterskhan/hydrosig/pulls) tab. At the upper right corner click the _"New pull request"_ button. There, you need use the _"compare across forks"_ option, select the appropriate branch of your forked repository and the master branch of the original. When you're finished, click the _"Create pull request"_ button, and you're done. When your work is checked out and accepted, the changes will be merged into the original project.
 
 If you want to know more about forking repositories, and creating pull requests, you should read the official Github articles:
 - [Forking repositories](https://help.github.com/articles/fork-a-repo)
