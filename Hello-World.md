@@ -95,4 +95,22 @@ int main() {
     return 0;
 }
 ```
+
+The application now displays nothing again. That's because we have to emit the `printRequested` signal in order to activate the now connected slots - printHello() and printWorld().
+
+```c++
+int main() {
+    Printer p;
+    Notifier n;
+
+    // Connecting the functions of p to the signal of n
+    n.printRequested.connect(&p,&Printer::printHello);
+    n.printRequested.connect(&p,&Printer::printWorld);
+
+    // Emitting the signal
+    n.printRequested.emit();
+
+    return 0;
+}
 ```
+Now the application correctly displays the text _"Hello World"_.
