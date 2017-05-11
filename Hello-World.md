@@ -49,6 +49,11 @@ public:
     // We can connect the printRequested signal to any callable
     // returning void and expecting no arguments.
     hydrosig::signal<void()> printRequested;  
+
+    // Notifier function
+    void notify() {
+        printRequested.emit();
+    }
 };
 ```
 
@@ -74,6 +79,11 @@ public:
     // We can connect the printRequested signal to any callable
     // returning void and expecting no arguments.
     hydrosig::signal<void()> printRequested;  
+
+    // Notifier function
+    void notify() {
+        printRequested.emit();
+    }
 };
 
 int main() {
@@ -114,7 +124,7 @@ int main() {
     n.printRequested.connect(&p,&Printer::printWorld);
 
     // Emitting the signal
-    n.printRequested.emit();
+    n.notify();
 
     return 0;
 }
@@ -210,3 +220,4 @@ int main()
 ```
 
 If we examine what the application prints, we can find that Alice, Bob, Edward and Frank have been added to the database; Charlie, Dave, George and Hank have not. What happened? Alice and Bob have sent their request normally, while the site was up and ready. Charlie and Dave have sent requests trough the website while it was under maintance (ie. the signal was blocked), so the Database didn't even got their requests. Edward and Frank has been added, because their requests arrived when the maintance has been already finished (ie. the signal was unblocked). George and Hank has not been added because they have sent their requests trough the already disconnected website (altough if they would have used `w2` they would have been added).
+
