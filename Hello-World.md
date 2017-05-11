@@ -118,7 +118,7 @@ Now the application correctly displays the text _"Hello World"_.
 ## Blocking and disconnecting signals
 Established signal-slot connections can be either temporarily _blocked_, or permanently _disconnected_. In this section, you will learn how to block your signals, and disconnect slots from them. We will use an imaginary database that is storing person-names, and a website with which the users can add new persons to the database. The website will notify the database when a new addition request arrives. The website will be blocked while it is under maintance, and later it will be replaced with a new one (disconnected from the database).
 
-The `Website` and `Database` classes look as follows:
+Database:
 ```c++
 class Database {
 private:
@@ -135,44 +135,10 @@ public:
         }
     }
 };
-
-class Website {
-public:
-    hydrosig::signal<void(std::string)> AddRequested;
-
-    void request(std::string name) {
-        AddRequested.emit(name);
-    }
-
-    void doMaintance() {
-        AddRequested.block();
-    }
-
-    void finishMaintance() {
-        AddRequested.unblock();
-    }
-};
-
 ```
 
-
+Website:
 ```c++
-class Database {
-private:
-    std::vector<std::string> persons;
-
-public:
-    void addPerson(std::string name) {
-        persons.push_back(name);
-    }
-
-    void print() const {
-        for(int i = 0; i < persons.size(); i++) {
-            std::cout << persons[i] << std::endl;
-        }
-    }
-};
-
 class Website {
 public:
     hydrosig::signal<void(std::string)> AddRequested;
@@ -189,7 +155,11 @@ public:
         AddRequested.unblock();
     }
 };
+```
 
+After we are done creating our examples classes, we can now focus on establishing and managing signal-slot connections. First, we create the database, and the website. The future replacement website will also be created. Then we connect our signals to the appropriate slots, and start adding persons trough the website's interface. We check how the maintance affects our requests, and what happens when we disconnect and replace the original site. The main function now looks like that:
+
+```c++
 int main()
 {
     Database d;
