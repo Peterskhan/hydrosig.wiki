@@ -114,3 +114,111 @@ int main() {
 }
 ```
 Now the application correctly displays the text _"Hello World"_.
+
+## Blocking and disconnecting signals
+Established signal-slot connections can be either temporarily _blocked_, or permanently _disconnected_. In this section, you will learn how to block your signals, and disconnect slots from them. We will use an imaginary database that is storing person-names, and a website with which the users can add new persons to the database. The website will notify the database when a new addition request arrives. The website will be blocked while it is under maintance, and later it will be replaced with a new one (disconnected from the database).
+
+The `Website` and `Database` classes look as follows:
+```c++
+class Database {
+private:
+    std::vector<std::string> persons;
+
+public:
+    void addPerson(std::string name) {
+        persons.push_back(name);
+    }
+
+    void print() const {
+        for(int i = 0; i < persons.size(); i++) {
+            std::cout << persons[i] << std::endl;
+        }
+    }
+};
+
+class Website {
+public:
+    hydrosig::signal<void(std::string)> AddRequested;
+
+    void request(std::string name) {
+        AddRequested.emit(name);
+    }
+
+    void doMaintance() {
+        AddRequested.block();
+    }
+
+    void finishMaintance() {
+        AddRequested.unblock();
+    }
+};
+
+```
+
+
+```c++
+class Database {
+private:
+    std::vector<std::string> persons;
+
+public:
+    void addPerson(std::string name) {
+        persons.push_back(name);
+    }
+
+    void print() const {
+        for(int i = 0; i < persons.size(); i++) {
+            std::cout << persons[i] << std::endl;
+        }
+    }
+};
+
+class Website {
+public:
+    hydrosig::signal<void(std::string)> AddRequested;
+
+    void request(std::string name) {
+        AddRequested.emit(name);
+    }
+
+    void doMaintance() {
+        AddRequested.block();
+    }
+
+    void finishMaintance() {
+        AddRequested.unblock();
+    }
+};
+
+int main()
+{
+    Database d;
+    Website w;
+    Website w2;
+
+    // Properly connected
+    w.AddRequested.connect(&d,&Database::addPerson);
+    w.request("Alice");
+    w.request("Bob");
+
+    // Maintance (blocking the signal)
+    w.doMaintance();
+    w.request("Charlie");
+    w.request("Dave");
+
+    // Maintance finished (unblocking the signal)
+    w.finishMaintance();
+    w.request("Edward");
+    w.request("Frank");
+
+    // Website replaced
+    w.AddRequested.disconnect(&d, &Database::addPerson);
+    w2.AddRequested.connect(&d, &Database::addPerson);
+    w.request("George");
+    w.request("Hank");
+
+    d.print();
+
+    return 0;
+}
+```
