@@ -32,3 +32,17 @@ int main() {
 }
 ```
 This code does the trick, but we have not used any signals or slots here. Let's modify the code by creating a signal, and connecting the two printing functions to it. We define the signal in a new class called `Notifier` which will notify the `Printer` when it's `notify()` function is called. We need to create a signal in `Notifier` and connect the two functions of `Printer` to it.
+
+## Creating a signal and connecting slots
+A Hydrosig signal is an object, which can also be (and usually is) a member of a class. We will define the `printRequested` signal as a public member of the `Notifier` class we create. When you create a signal, you have to any specify it's signature. A signal can connect to callable entities with the same signature - in fact, the return type and the types of the arguments must be compatible (not exactly matching), and CV-qualifiers not important.
+
+The `Notifier` class is as simple as follows:
+```c++
+#include "hydrosig.h" // For using signals and slots
+
+class Notifier {
+public:
+    hydrosig::signal<void()> printRequested;  // we can connect the printRequested signal to any callable
+                                              // returning void and expecting no arguments.
+};
+```
