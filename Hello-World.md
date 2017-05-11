@@ -122,13 +122,16 @@ Database:
 ```c++
 class Database {
 private:
+    // We store the persons in a vector
     std::vector<std::string> persons;
 
 public:
+    // Adding a new person to the database
     void addPerson(std::string name) {
         persons.push_back(name);
     }
 
+    // Printing the names in the database
     void print() const {
         for(int i = 0; i < persons.size(); i++) {
             std::cout << persons[i] << std::endl;
@@ -141,23 +144,27 @@ Website:
 ```c++
 class Website {
 public:
+    // Signal that is emitted upon receiving a request
     hydrosig::signal<void(std::string)> AddRequested;
 
+    // Requesting an addition
     void request(std::string name) {
         AddRequested.emit(name);
     }
 
+    // Doing maintance
     void doMaintance() {
         AddRequested.block();
     }
 
+    // Finishing maintance
     void finishMaintance() {
         AddRequested.unblock();
     }
 };
 ```
 
-After we are done creating our examples classes, we can now focus on establishing and managing signal-slot connections. First, we create the database, and the website. The future replacement website will also be created. Then we connect our signals to the appropriate slots, and start adding persons trough the website's interface. We check how the maintance affects our requests, and what happens when we disconnect and replace the original site. The main function now looks like that:
+After we are done creating our example classes, we can now focus on establishing and managing signal-slot connections. First, we create the database, and the website. The future replacement website will also be created. Then we connect our signals to the appropriate slots, and start adding persons trough the website's interface. We check how the maintance affects our requests, and what happens when we disconnect and replace the original site. The main function now looks like that:
 
 ```c++
 int main()
@@ -192,3 +199,4 @@ int main()
     return 0;
 }
 ```
+If we examine what the application prints, we can find that Alice, Bob, Edward and Frank have been added to the database; Charlie, Dave, George and Hank have not. What happened? Alice and Bob have sent their request normally, while the site was up and ready. Charlie and Dave have sent requests trough the website while it was under maintance (ie. the signal was blocked), so the Database didn't even got their requests. Edward and Frank has been added, because their requests arrived when the maintance has been already finished (ie. the signal was unblocked). George and Hank has not b
