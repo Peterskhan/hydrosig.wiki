@@ -1,4 +1,4 @@
-This article covers the most basics of using signal-slot systems in general, demonstrated in the context of Hydrosig. Syntactical differencies from other implementations are present, but the idea behind them is the same. In the Hello World example, you will learn how to create signals, how to encapsulate them inside your classes, how to connect clients and how to emit your signals. In the Database example, you will learn how to block your signals and disconnect their slots.
+This article covers the most basic uses of signal-slot systems in general, demonstrated in the context of Hydrosig. Syntactical differencies from other implementations are present, but the idea behind them is the same. In the Hello World example, you will learn how to create signals, how to encapsulate them inside your classes, how to connect clients and how to emit your signals. In the Database example, you will learn how to block your signals and disconnect their slots.
 
 ## Connecting and emitting signals (Hello World)
 Let's suppose that you want to display the text _"Hello World"_ in your application, using signals and slots. You begin with a basic main function:
@@ -133,7 +133,7 @@ int main() {
 Now the application correctly displays the text _"Hello World"_.
 
 ## Blocking and disconnecting signals (Database)
-Established signal-slot connections can be either temporarily _blocked_, or permanently _disconnected_. In this section, you will learn how to block your signals, and disconnect slots from them. We will use an imaginary database that is storing person-names, and a website with which the users can add new persons to the database. The website will notify the database when a new addition request arrives. The website will be blocked while it is under maintance, and later it will be replaced with a new one (disconnected from the database).
+Established signal-slot connections can be either temporarily _blocked_, or permanently _disconnected_. In this section, you will learn how to block your signals, and disconnect slots from them. We will use an imaginary database that is storing person-names, and a website with which the users can add new persons to the database. The website will notify the database when a new addition request arrives. The website will be blocked while it is under maintenance, and later it will be replaced with a new one (disconnected from the database).
 
 Database:
 
@@ -171,19 +171,19 @@ public:
         AddRequested.emit(name);
     }
 
-    // Doing maintance
-    void doMaintance() {
+    // Doing maintenance
+    void doMaintenance() {
         AddRequested.block();
     }
 
-    // Finishing maintance
-    void finishMaintance() {
+    // Finishing maintenance
+    void finishMaintenance() {
         AddRequested.unblock();
     }
 };
 ```
 
-After we are done creating our example classes, we can now focus on establishing and managing signal-slot connections. First, we create the database, and the website. The future replacement website will also be created. Then we connect our signals to the appropriate slots, and start adding persons trough the website's interface. We check how the maintance affects our requests, and what happens when we disconnect and replace the original site. The main function now looks like that:
+After we are done creating our example classes, we can now focus on establishing and managing signal-slot connections. First, we create the database, and the website. The future replacement website will also be created. Then we connect our signals to the appropriate slots, and start adding persons through the website's interface. We check how the maintenance affects our requests, and what happens when we disconnect and replace the original site. The main function now looks like that:
 
 ```c++
 int main()
@@ -197,13 +197,13 @@ int main()
     w.request("Alice");
     w.request("Bob");
 
-    // Maintance (blocking the signal)
-    w.doMaintance();
+    // Maintenance (blocking the signal)
+    w.doMaintenance();
     w.request("Charlie");
     w.request("Dave");
 
-    // Maintance finished (unblocking the signal)
-    w.finishMaintance();
+    // Maintenance finished (unblocking the signal)
+    w.finishMaintenance();
     w.request("Edward");
     w.request("Frank");
 
@@ -219,10 +219,10 @@ int main()
 }
 ```
 
-If we examine what the application prints, we can find that Alice, Bob, Edward and Frank have been added to the database; Charlie, Dave, George and Hank have not. What happened? Alice and Bob have sent their request normally, while the site was up and ready. Charlie and Dave have sent requests trough the website while it was under maintance (ie. the signal was blocked), so the Database didn't even got their requests. Edward and Frank has been added, because their requests arrived when the maintance has been already finished (ie. the signal was unblocked). George and Hank has not been added because they have sent their requests trough the already disconnected website (altough if they would have used `w2` they would have been added).
+If we examine what the application prints, we can find that Alice, Bob, Edward and Frank have been added to the database; Charlie, Dave, George and Hank have not. What happened? Alice and Bob have sent their request normally, while the site was up and ready. Charlie and Dave have sent requests through the website while it was under maintenance (ie. the signal was blocked), so the Database didn't even got their requests. Edward and Frank has been added, because their requests arrived when the maintenance has been already finished (ie. the signal was unblocked). George and Hank has not been added because they have sent their requests through  the already disconnected website (altough if they would have used `w2` they would have been added).
 
 ## Read more
-Now you know the basics of creating signals, embedding them into your classes, establishing, blocking and disconnecting signal-slot connections. Hydrosig offers more advanced features for connection management, you can read about. If you want to continue learning, the following articles will provide great help to you:
+Now you know the basics of creating signals, embedding them into your classes; establishing, blocking and disconnecting signal-slot connections. Hydrosig offers more advanced features for connection management, you can read about. If you want to continue learning, the following articles will provide great help to you:
 - [Tutorials](Tutorials)
 - [Examples](Examples)
 - [Component overview](Component-overview)
