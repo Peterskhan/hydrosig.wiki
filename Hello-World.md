@@ -48,7 +48,7 @@ public:
 };
 ```
 
-Now we can extend our previous code with the new Notifier class:
+Now we can extend our previous code with the new `Notifier` class:
 ```c++
 #include <iostream>
 #include "hydrosig.h"
@@ -80,4 +80,19 @@ int main() {
 
     return 0;
 }
+```
+Now modify the main function, to handle the printing by using the `Notifier` object. We need to connect the printing functions to the signal inside `n`:
+
+```c++
+int main() {
+    Printer p;
+    Notifier n;
+
+    // Connecting the functions of p to the signal of n
+    n.printRequested.connect(&p,&Printer::printHello);
+    n.printRequested.connect(&p,&Printer::printWorld);
+
+    return 0;
+}
+```
 ```
