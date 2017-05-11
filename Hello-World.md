@@ -1,4 +1,4 @@
-This article covers the most basics of using signal-slot systems in general, demonstrated in the context of Hydrosig. Syntactical differencies are present from other implementations, but the idea behind it is the same. In this page you will learn how to create signals, how to encapsulate them inside your classes, how to connect and disconnect clients and how to emit your signals. This _Hello World_ example demonstrates these concepts.
+This article covers the most basics of using signal-slot systems in general, demonstrated in the context of Hydrosig. Syntactical differencies from other implementations are present, but the idea behind them is the same. In this page, you will learn how to create signals, how to encapsulate them inside your classes, how to connect and disconnect clients and how to emit your signals. This _Hello World_ example demonstrates these concepts.
 
 ## Preparations
 Let's suppose that you want to display the text _"Hello World"_ in your application, using signals and slots. You begin with a basic main function:
