@@ -1,1 +1,2 @@
-text
+This covers the most basics of using signal-slot systems in general, demonstrated in the context of Hydrosig. Syntactical differencies are present from other implementations, but the idea behind it is the same. In this page you will learn how to create signals, how to encapsulate them inside your classes, how to connect and disconnect clients and how to emit your signals. The provided example is pretty basic and intentionally over-simplified, to let you concentrate on understanding the pure concepts.
+
