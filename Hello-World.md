@@ -221,3 +221,9 @@ int main()
 
 If we examine what the application prints, we can find that Alice, Bob, Edward and Frank have been added to the database; Charlie, Dave, George and Hank have not. What happened? Alice and Bob have sent their request normally, while the site was up and ready. Charlie and Dave have sent requests trough the website while it was under maintance (ie. the signal was blocked), so the Database didn't even got their requests. Edward and Frank has been added, because their requests arrived when the maintance has been already finished (ie. the signal was unblocked). George and Hank has not been added because they have sent their requests trough the already disconnected website (altough if they would have used `w2` they would have been added).
 
+## Read more
+Now you know the basics of creating signals, embedding them into your classes, establishing, blocking and disconnecting signal-slot connections. Hydrosig offers more advanced features for connection management, you can read about. If you want to continue learning, the following articles will provide great help to you:
+- [Tutorials](Tutorials)
+- [Examples](Examples)
+- [Component overview](Component-overview)
+- [API Reference](API-Reference)
