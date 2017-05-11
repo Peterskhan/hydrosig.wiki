@@ -6,6 +6,12 @@ The signal-slot mechanism is one form of implementing these object-relations. It
 ## Signals and slots
 In signal-slot systems the objects are communicating by using signals. If the occurance of an event is detected by an object, it emits a signal which in turn notifies all connected objects - called slots. A slot is another object within the signal, which holds some kind of reference to the code that is executed when the signal is emitted. 
 
+> Note: 
+> The term event is used in the common meaning, a specific action, representing that something notable happened - 
+> like an object's internal state changed, a button has been clicked, or a data-packet has arrived trough the network.
+> The technical representation of an event - used in systems containing event processing loops - is irrelevant in 
+> Hydrosig's context, and is a subject of another library.
+
 A connection between a signal and it's slots is a one-to-many relationship. Note, that a callable entity (function or invokable object) can be used with as many signals as you wish. Activation of a signal is called _emission_. When you emit a signal, all of the connected slots are invoked in the sequential order of connection. Signals can invoke slots which are expecting parameters, you can supply the signal with the required arguments, and it will forward it to all of the slots when it invokes them.
 
 > Note:
