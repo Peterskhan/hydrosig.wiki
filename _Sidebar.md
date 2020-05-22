@@ -8,12 +8,12 @@
 ## Getting started
 - [Introduction](Introduction)
 - [Hello World](Hello-World)
-- [Tutorials](Tutorials EMPTY PAGE!)
-- [Examples](Examples EMPTY PAGE!)
+- [Tutorials](Tutorials)
+- [Examples](Examples)
 
 ## Resources:
 - [Component overview](Component-overview)
-- [API Reference](API-Reference EMPTY PAGE!)
+- [API Reference](API-Reference)
 - [Contribution](Contribution)
 - [License](License)
 
