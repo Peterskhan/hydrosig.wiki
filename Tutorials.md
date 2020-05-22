@@ -5,4 +5,4 @@ Imagine that you are creating an application that has a Graphical User Interface
 > Technical details of the GUI-components are omitted here, as they are irrelevant for understanding the signal-slot 
 > mechanism.
 
-** Will be continued! **
+_Note: As Hydrosig is a discontinued project, this Wiki page has not been written._
