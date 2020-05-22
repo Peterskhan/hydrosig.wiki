@@ -28,7 +28,7 @@ As a standalone library, Hydrosig does not depend on any third party libraries, 
 
 Make sure to have all the affected component's Hydrogen sources are available for your compiler, otherwise you will get compilation errors. 
 
-_Note: Hydrogen is currently in very early development, this option is present for forward compatibility._
+_Note: Hydrogen is a discontinued project, this option is present for forward compatibility._
 
 ## Using custom data-types
 Aside from the default and the Hydrogen data types, you can use your custom types in Hydrosig. The following list shows what data-types you can customize individually: 
